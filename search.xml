@@ -1,0 +1,1883 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>在Nodejs中使用 Playwright</title>
+    <url>/2025/02/03/automate/Playwright/</url>
+    <content><![CDATA[<h3 id="安装-Playwright"><a href="#安装-Playwright" class="headerlink" title="安装 Playwright"></a>安装 Playwright</h3><blockquote>
+<p>首先，确保你已经安装了 <strong>Node.js</strong>。可以通过以下命令来检查是否已经安装 Node.js：</p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node -v</span><br><span class="line">npm -v</span><br></pre></td></tr></table></figure>
+
+<span id="more"></span>
+
+<blockquote>
+<p>如果没有安装 Node.js，你可以从 <a href="https://nodejs.org/">Node.js 官网</a> 下载并安装最新版本的 Node.js。</p>
+</blockquote>
+<h3 id="初始化-Node-js-项目"><a href="#初始化-Node-js-项目" class="headerlink" title="初始化 Node.js 项目"></a><strong>初始化 Node.js 项目</strong></h3><blockquote>
+<p>如果你还没有创建 Node.js 项目，可以通过以下命令初始化一个新的 Node.js 项目：</p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> my-playwright-project</span><br><span class="line"><span class="built_in">cd</span> my-playwright-project</span><br><span class="line">npm init -y</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>这将会创建一个 <code>package.json</code> 文件，管理你的项目依赖。</p>
+</blockquote>
+<h3 id="安装-Playwright-1"><a href="#安装-Playwright-1" class="headerlink" title="安装 Playwright"></a><strong>安装 Playwright</strong></h3><p>你可以使用 <strong>npm</strong> 或 <strong>yarn</strong> 来安装 Playwright。执行以下命令安装 Playwright 和浏览器依赖：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>默认情况下，Playwright 会安装必要的浏览器二进制文件（Chromium、Firefox 和 WebKit），因此它会比较大。如果你只需要安装特定的浏览器，你可以选择安装指定的浏览器包：</p>
+</blockquote>
+<ul>
+<li><p><strong>只安装 Chromium</strong>:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-chromium</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>只安装 Firefox</strong>:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-firefox</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>只安装 WebKit</strong>:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-webkit</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h3 id="验证安装"><a href="#验证安装" class="headerlink" title="验证安装"></a><strong>验证安装</strong></h3><blockquote>
+<p>安装完成后，你可以创建一个简单的脚本来测试 Playwright 是否工作正常：</p>
+</blockquote>
+<blockquote>
+<p>你可以创建一个文件 <code>test.js</code>，并添加以下内容：</p>
+</blockquote>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">const</span> &#123; chromium &#125; = <span class="built_in">require</span>(<span class="string">&quot;playwright&quot;</span>);</span><br><span class="line"></span><br><span class="line">(<span class="title function_">async</span> () =&gt; &#123;</span><br><span class="line">  <span class="comment">// 启动浏览器</span></span><br><span class="line">  <span class="keyword">const</span> browser = <span class="keyword">await</span> chromium.<span class="title function_">launch</span>(&#123; <span class="attr">headless</span>: <span class="literal">false</span> &#125;);</span><br><span class="line">  <span class="keyword">const</span> page = <span class="keyword">await</span> browser.<span class="title function_">newPage</span>();</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 打开一个页面</span></span><br><span class="line">  <span class="keyword">await</span> page.<span class="title function_">goto</span>(<span class="string">&quot;https://example.com&quot;</span>);</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 截图保存</span></span><br><span class="line">  <span class="keyword">await</span> page.<span class="title function_">screenshot</span>(&#123; <span class="attr">path</span>: <span class="string">&quot;example.png&quot;</span> &#125;);</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 关闭浏览器</span></span><br><span class="line">  <span class="keyword">await</span> browser.<span class="title function_">close</span>();</span><br><span class="line">&#125;)();</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>然后，运行脚本：</p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node test.js</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>如果一切正常，Playwright 会启动一个 Chromium 浏览器实例并打开 <code>https://example.com</code>，然后保存页面截图为 <code>example.png</code>。</p>
+</blockquote>
+<h3 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a><strong>常见问题</strong></h3><ul>
+<li>如果你在安装过程中遇到浏览器二进制文件下载失败的情况，确保你的网络连接正常，并且没有防火墙或代理阻止下载。</li>
+<li>Playwright 会在安装时自动下载 Chromium、Firefox 和 WebKit。如果你不需要某个浏览器，可以手动卸载它们，或者仅安装你需要的特定浏览器。</li>
+</ul>
+<hr>
+<blockquote>
+<p>通过这些步骤，你就可以在 Node.js 环境中成功安装并使用 Playwright 进行浏览器自动化操作。</p>
+</blockquote>
+]]></content>
+      <tags>
+        <tag>BrowserAutomation</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>高级搜索技巧</title>
+    <url>/2025/09/30/automate/SearchSkills/</url>
+    <content><![CDATA[<h2 id="谷歌高级搜索命令表格："><a href="#谷歌高级搜索命令表格：" class="headerlink" title="谷歌高级搜索命令表格："></a>谷歌高级搜索命令表格：</h2><span id="more"></span>
+
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>语法</th>
+<th>语法说明</th>
+<th>示例</th>
+<th>示例说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>+</td>
+<td>AND（必须同时包含）</td>
+<td>搜索 + 引擎</td>
+<td>包含”搜索”和”引擎”的页面</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OR</td>
+<td>OR（包含任意一个）</td>
+<td>搜索 OR 引擎</td>
+<td>包含”搜索”或”引擎”的页面</td>
+</tr>
+<tr>
+<td>3</td>
+<td>-</td>
+<td>排除特定词</td>
+<td>搜索引擎 -百度</td>
+<td>不包含”百度”的”搜索引擎”相关页面</td>
+</tr>
+<tr>
+<td>4</td>
+<td>“ “</td>
+<td>精确匹配短语</td>
+<td>“搜索引擎”</td>
+<td>完整匹配”搜索引擎”短语的页面</td>
+</tr>
+<tr>
+<td>5</td>
+<td>*</td>
+<td>通配符（替代任意字符）</td>
+<td>搜*引擎</td>
+<td>替代任意字符的模糊搜索</td>
+</tr>
+<tr>
+<td>6</td>
+<td>@</td>
+<td>社交媒体账号搜索</td>
+<td>trump @twitter</td>
+<td>搜索Twitter上@trump的内容</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$</td>
+<td>价格范围搜索</td>
+<td>camera $400</td>
+<td>价格400美元的相机相关页面</td>
+</tr>
+<tr>
+<td>8</td>
+<td>#</td>
+<td>标签搜索</td>
+<td>#throwbackthursday</td>
+<td>包含指定话题标签的页面</td>
+</tr>
+<tr>
+<td>9</td>
+<td>..</td>
+<td>数值范围搜索</td>
+<td>camera $500..$1000</td>
+<td>价格500-1000美元的相机页面</td>
+</tr>
+<tr>
+<td>10</td>
+<td>filetype:</td>
+<td>指定文件类型</td>
+<td>C++ filetype:pdf</td>
+<td>PDF格式的C++教程</td>
+</tr>
+<tr>
+<td>11</td>
+<td>site:</td>
+<td>限定网站搜索</td>
+<td>C++ site:zhihu.com</td>
+<td>知乎网站内的C++相关页面</td>
+</tr>
+<tr>
+<td>12</td>
+<td>cache:</td>
+<td>查看网页缓存版本</td>
+<td>cache:weibo.com</td>
+<td>微博的Google缓存页面</td>
+</tr>
+<tr>
+<td>13</td>
+<td>info:</td>
+<td>获取网站详细信息</td>
+<td>info:github.com</td>
+<td>GitHub网站的基本信息</td>
+</tr>
+<tr>
+<td>14</td>
+<td>related:</td>
+<td>查找关联网站</td>
+<td>related:sina.com</td>
+<td>与新浪结构相似的网站</td>
+</tr>
+<tr>
+<td>15</td>
+<td>link:</td>
+<td>查找反向链接</td>
+<td>link:csdn.net</td>
+<td>所有链接到CSDN的页面</td>
+</tr>
+<tr>
+<td>16</td>
+<td>inurl:</td>
+<td>URL中包含关键词</td>
+<td>inurl:搜索引擎</td>
+<td>URL含”搜索引擎”的页面</td>
+</tr>
+<tr>
+<td>17</td>
+<td>intitle:</td>
+<td>标题中包含关键词</td>
+<td>intitle:搜索引擎</td>
+<td>标题含”搜索引擎”的页面</td>
+</tr>
+<tr>
+<td>18</td>
+<td>intext:</td>
+<td>正文中包含关键词</td>
+<td>SEO intext:搜索引擎</td>
+<td>正文含”搜索引擎”的SEO相关页面</td>
+</tr>
+<tr>
+<td>19</td>
+<td>inanchor:</td>
+<td>锚文本中包含关键词</td>
+<td>inanchor:前端</td>
+<td>链接文字含”前端”的页面</td>
+</tr>
+<tr>
+<td>20</td>
+<td>allinurl:</td>
+<td>URL包含多个关键词</td>
+<td>allinurl:SEO 优化</td>
+<td>URL含SEO和优化的页面</td>
+</tr>
+<tr>
+<td>21</td>
+<td>allintitle:</td>
+<td>标题包含多个关键词</td>
+<td>allintitle:SEO 优化</td>
+<td>标题含SEO和优化的页面</td>
+</tr>
+<tr>
+<td>22</td>
+<td>allintext:</td>
+<td>正文包含多个关键词</td>
+<td>allintext:SEO 优化</td>
+<td>正文含SEO和优化的页面</td>
+</tr>
+<tr>
+<td>23</td>
+<td>allinanchor:</td>
+<td>锚文本包含多个关键词</td>
+<td>allinanchor:SEO 优化</td>
+<td>锚文本含SEO和优化的页面</td>
+</tr>
+<tr>
+<td>24</td>
+<td>weather:</td>
+<td>天气&#x2F;时间查询</td>
+<td>weather:beijing</td>
+<td>北京天气信息</td>
+</tr>
+<tr>
+<td>25</td>
+<td>music&#x2F;songs:</td>
+<td>音乐搜索</td>
+<td>周杰伦 music</td>
+<td>周杰伦的音乐列表</td>
+</tr>
+</tbody></table>
+<p>注：</p>
+<ol>
+<li>冒号为英文状态，后面不带空格</li>
+<li>命令需与关键词用空格分隔（如 <code>C++ filetype:pdf</code>）</li>
+<li>支持组合使用（如 <code>allintitle:机器学习 入门 site:zhihu.com</code>）                                               | &#96;</li>
+</ol>
+]]></content>
+      <tags>
+        <tag>SearchSkills</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>微博图床失效解决方法</title>
+    <url>/2025/04/11/blog/ImageHost/</url>
+    <content><![CDATA[<h4 id="下载BlogHelper-Browse-1-0-30-at-SourceForge-net"><a href="#下载BlogHelper-Browse-1-0-30-at-SourceForge-net" class="headerlink" title="下载BlogHelper - Browse &#x2F;1.0.30 at SourceForge.net"></a>下载<a href="https://sourceforge.net/projects/bloghelper.mirror/files/1.0.30/">BlogHelper - Browse &#x2F;1.0.30 at SourceForge.net</a></h4><span id="more"></span>
+
+<h4 id="登陆微博账号，再启动新浪图床如下"><a href="#登陆微博账号，再启动新浪图床如下" class="headerlink" title="登陆微博账号，再启动新浪图床如下"></a>登陆微博账号，再启动新浪图床如下</h4><p><img src="https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0eg6z69jdj308105374f.jpg" alt="新浪图床启动"></p>
+<h4 id="上传包含本地图片的-md-文件-先用Typora-编辑好-md-文件-，得到替换图片连接后的-md-文件"><a href="#上传包含本地图片的-md-文件-先用Typora-编辑好-md-文件-，得到替换图片连接后的-md-文件" class="headerlink" title="上传包含本地图片的 md 文件(先用Typora 编辑好 md 文件)，得到替换图片连接后的 md 文件"></a>上传包含本地图片的 md 文件(先用<a href="https://typoraio.cn/">Typora </a>编辑好 md 文件)，得到替换图片连接后的 md 文件</h4><p><img src="https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0eg6zboy0j306t05fgls.jpg" alt="新浪图床图片上传"></p>
+<h4 id="将得到的-md-文件中图片地址修改"><a href="#将得到的-md-文件中图片地址修改" class="headerlink" title="将得到的 md 文件中图片地址修改"></a>将得到的 md 文件中图片地址修改</h4><blockquote>
+<p>例如得到的图片地址为: <code>http://ww3.sinaimg.cn/large/008qTdeRly1i0edw9eafdj31ao0t6q42.jpg</code>该地址不能正常访问</p>
+<p>将其改为<code>https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0edw9eafdj31ao0t6q42.jpg</code></p>
+<p>就是将前缀<code>http://ww3.sinaimg.cn</code>改为<code>https://cdn.cdnjson.com/tvax3.sinaimg.cn</code></p>
+</blockquote>
+]]></content>
+      <tags>
+        <tag>blog</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>git配置SSH密钥</title>
+    <url>/2025/01/31/git/GitRSA/</url>
+    <content><![CDATA[<h3 id="生成新的-SSH-密钥"><a href="#生成新的-SSH-密钥" class="headerlink" title="生成新的 SSH 密钥"></a>生成新的 SSH 密钥</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -C <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
+
+<span id="more"></span>
+
+<h3 id="测试-SSH-连接"><a href="#测试-SSH-连接" class="headerlink" title="测试 SSH 连接"></a>测试 SSH 连接</h3><p>将 <code>your_email@example.com</code> 替换为你在 Git 服务提供商（如 GitHub）上注册的邮箱地址。</p>
+<p>执行命令后，会提示你选择密钥的保存位置和设置密码（密码可以为空）。一般情况下，直接按回车键使用默认设置即可。</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh -T git@github.com</span><br></pre></td></tr></table></figure>
+]]></content>
+      <tags>
+        <tag>git</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>git配置用户名和密码</title>
+    <url>/2025/05/14/git/GitUser/</url>
+    <content><![CDATA[<h3 id="全局配置"><a href="#全局配置" class="headerlink" title="全局配置"></a>全局配置</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global user.name <span class="string">&quot;Your Name&quot;</span></span><br><span class="line">git config --global user.email <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
+
+<span id="more"></span>
+
+<h3 id="全局配置删除"><a href="#全局配置删除" class="headerlink" title="全局配置删除"></a>全局配置删除</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --global --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
+
+<h3 id="系统全局配置删除"><a href="#系统全局配置删除" class="headerlink" title="系统全局配置删除"></a>系统全局配置删除</h3><p>系统配置会影响系统上所有用户的所有 Git 仓库，操作时需谨慎。删除系统配置的用户和邮箱信息，使用以下命令：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --system --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --system --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
+
+<h3 id="全局配置查看"><a href="#全局配置查看" class="headerlink" title="全局配置查看"></a>全局配置查看</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --list</span><br></pre></td></tr></table></figure>
+
+<h3 id="系统全局配置查看"><a href="#系统全局配置查看" class="headerlink" title="系统全局配置查看"></a>系统全局配置查看</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --system --list</span><br></pre></td></tr></table></figure>
+]]></content>
+      <tags>
+        <tag>git</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>IntelliJ idea 常用快捷键</title>
+    <url>/2025/10/01/idea/keyshort/</url>
+    <content><![CDATA[<h2 id="IntelliJ-常用快捷键表格，涵盖代码编辑、导航搜索、重构调试等核心场景，按功能模块分类呈现："><a href="#IntelliJ-常用快捷键表格，涵盖代码编辑、导航搜索、重构调试等核心场景，按功能模块分类呈现：" class="headerlink" title="IntelliJ 常用快捷键表格，涵盖代码编辑、导航搜索、重构调试等核心场景，按功能模块分类呈现："></a>IntelliJ 常用快捷键表格，涵盖代码编辑、导航搜索、重构调试等核心场景，按功能模块分类呈现：</h2><span id="more"></span>
+<h3 id="一、基础编辑快捷键"><a href="#一、基础编辑快捷键" class="headerlink" title="一、基础编辑快捷键"></a><strong>一、基础编辑快捷键</strong></h3><table>
+<thead>
+<tr>
+<th><strong>快捷键组合</strong></th>
+<th><strong>功能描述</strong></th>
+<th><strong>适用场景</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl + C</code></td>
+<td>复制光标所在行或选中内容</td>
+<td>快速复制代码块</td>
+</tr>
+<tr>
+<td><code>Ctrl + V</code></td>
+<td>粘贴内容</td>
+<td>粘贴复制的代码或文本</td>
+</tr>
+<tr>
+<td><code>Ctrl + X</code></td>
+<td>剪切光标所在行或选中内容</td>
+<td>移动代码行</td>
+</tr>
+<tr>
+<td><code>Ctrl + D</code></td>
+<td>复制并粘贴当前行或选中内容到下方</td>
+<td>快速复制多行重复代码</td>
+</tr>
+<tr>
+<td><code>Ctrl + Y</code></td>
+<td>删除光标所在行或选中行</td>
+<td>快速删除整行</td>
+</tr>
+<tr>
+<td><code>Ctrl + Z</code></td>
+<td>撤销上一步操作</td>
+<td>恢复误操作</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + Z</code></td>
+<td>取消撤销（重做）</td>
+<td>恢复被撤销的操作</td>
+</tr>
+<tr>
+<td><code>Shift + Enter</code></td>
+<td>在当前行下方插入空行并定位光标</td>
+<td>快速开始新行</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + Enter</code></td>
+<td>自动补全代码末尾分号并换行</td>
+<td>快速结束当前语句</td>
+</tr>
+</tbody></table>
+<h3 id="二、代码格式化与重构"><a href="#二、代码格式化与重构" class="headerlink" title="二、代码格式化与重构"></a><strong>二、代码格式化与重构</strong></h3><table>
+<thead>
+<tr>
+<th><strong>快捷键组合</strong></th>
+<th><strong>功能描述</strong></th>
+<th><strong>适用场景</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl + Alt + L</code></td>
+<td>格式化代码（支持当前文件或目录）</td>
+<td>统一代码风格</td>
+</tr>
+<tr>
+<td><code>Ctrl + Alt + O</code></td>
+<td>优化导入（移除未使用的类）</td>
+<td>清理冗余导入</td>
+</tr>
+<tr>
+<td><code>Shift + F6</code></td>
+<td>重命名文件、类、方法或变量</td>
+<td>重构变量名或方法名</td>
+</tr>
+<tr>
+<td><code>Ctrl + Alt + V</code></td>
+<td>自动创建变量（如 <code>new Object()</code> 后生成变量）</td>
+<td>简化对象实例化代码</td>
+</tr>
+<tr>
+<td><code>Alt + Insert</code></td>
+<td>生成代码（构造函数、getter&#x2F;setter等）</td>
+<td>快速创建JavaBean模板代码</td>
+</tr>
+<tr>
+<td><code>Ctrl + Alt + T</code></td>
+<td>用 <code>if/try/catch</code> 等语句包裹选中代码</td>
+<td>快速添加异常处理或条件判断</td>
+</tr>
+</tbody></table>
+<h3 id="三、导航与搜索"><a href="#三、导航与搜索" class="headerlink" title="三、导航与搜索"></a><strong>三、导航与搜索</strong></h3><table>
+<thead>
+<tr>
+<th><strong>快捷键组合</strong></th>
+<th><strong>功能描述</strong></th>
+<th><strong>适用场景</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl + N</code></td>
+<td>根据类名查找类文件</td>
+<td>快速定位Java</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + N</code></td>
+<td>根据文件名查找文件（支持目录，需加 <code>/</code>）</td>
+<td>搜索非Java文件（如XML、配置文件）</td>
+</tr>
+<tr>
+<td><code>Ctrl + F</code></td>
+<td>在当前文件内搜索文本</td>
+<td>查找局部变量或方法引用</td>
+</tr>
+<tr>
+<td><code>Ctrl + R</code></td>
+<td>在当前文件内替换文本</td>
+<td>修改局部代码中的关键词</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + F</code></td>
+<td>在整个项目中搜索文本</td>
+<td>跨文件查找全局变量或接口</td>
+</tr>
+<tr>
+<td><code>Ctrl + B</code> &#x2F; <code>Ctrl + 左键单击</code></td>
+<td>跳转到方法&#x2F;变量的定义处</td>
+<td>查看底层实现逻辑</td>
+</tr>
+<tr>
+<td><code>Ctrl + E</code></td>
+<td>显示最近打开的文件列表</td>
+<td>快速切换频繁编辑的文件</td>
+</tr>
+<tr>
+<td><code>Alt + ←</code> &#x2F; <code>Alt + →</code></td>
+<td>切换上一个&#x2F;下一个编辑窗口</td>
+<td>在多文件间快速切换</td>
+</tr>
+</tbody></table>
+<h3 id="四、调试与运行"><a href="#四、调试与运行" class="headerlink" title="四、调试与运行"></a><strong>四、调试与运行</strong></h3><table>
+<thead>
+<tr>
+<th><strong>快捷键组合</strong></th>
+<th><strong>功能描述</strong></th>
+<th><strong>适用场景</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Shift + F9</code></td>
+<td>启动Debug模式</td>
+<td>调试程序</td>
+</tr>
+<tr>
+<td><code>Shift + F10</code></td>
+<td>运行程序（非调试模式）</td>
+<td>快速执行当前项目</td>
+</tr>
+<tr>
+<td><code>F8</code></td>
+<td>Debug模式下逐行执行（不进入方法）</td>
+<td>跳过无关方法，查看流程</td>
+</tr>
+<tr>
+<td><code>F7</code></td>
+<td>Debug模式下逐行执行（进入方法）</td>
+<td>深入查看方法内部逻辑</td>
+</tr>
+<tr>
+<td><code>F9</code></td>
+<td>Debug模式下恢复程序运行（直到下一个断点）</td>
+<td>快速跳转到下一个断点</td>
+</tr>
+<tr>
+<td><code>Ctrl + F8</code></td>
+<td>在当前行设置&#x2F;取消断点</td>
+<td>标记调试关键点</td>
+</tr>
+</tbody></table>
+<h3 id="五、代码生成与模板"><a href="#五、代码生成与模板" class="headerlink" title="五、代码生成与模板"></a><strong>五、代码生成与模板</strong></h3><table>
+<thead>
+<tr>
+<th><strong>快捷键组合&#x2F;输入</strong></th>
+<th><strong>功能描述</strong></th>
+<th><strong>示例</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fori</code> + <code>Tab</code></td>
+<td>生成普通for循环</td>
+<td><code>for (int i = 0; i &lt; ; i++) {}</code></td>
+</tr>
+<tr>
+<td><code>Ctrl + J</code></td>
+<td>插入自定义动态代码模板</td>
+<td>快速生成预设代码片段（如 <code>if-else</code>）</td>
+</tr>
+<tr>
+<td><code>/**</code> + <code>Enter</code></td>
+<td>生成文档注释模板（类或方法）</td>
+<td>自动添加 <code>@param</code> <code>@return</code> 等标签</td>
+</tr>
+</tbody></table>
+<h3 id="六、效率提升快捷键"><a href="#六、效率提升快捷键" class="headerlink" title="六、效率提升快捷键"></a><strong>六、效率提升快捷键</strong></h3><table>
+<thead>
+<tr>
+<th><strong>快捷键组合</strong></th>
+<th><strong>功能描述</strong></th>
+<th><strong>优势</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl + W</code></td>
+<td>递进式选择代码块（连续按扩大范围）</td>
+<td>快速选中方法、类或表达式</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + U</code></td>
+<td>切换选中内容的大小写</td>
+<td>快速转换变量名格式（如 <code>userId</code> ↔ <code>USER_ID</code>）</td>
+</tr>
+<tr>
+<td><code>Ctrl + /</code></td>
+<td>单行注释（&#x2F;&#x2F;）</td>
+<td>快速注释单行代码</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + /</code></td>
+<td>块注释（&#x2F;* *&#x2F;）</td>
+<td>注释多行代码块</td>
+</tr>
+<tr>
+<td><code>Alt + Enter</code></td>
+<td>自动修复代码错误（如导入类、创建变量）</td>
+<td>解决语法错误或优化建议</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="常用代码生成快捷键"><a href="#常用代码生成快捷键" class="headerlink" title="常用代码生成快捷键"></a><strong>常用代码生成快捷键</strong></h3><table>
+<thead>
+<tr>
+<th align="left">快捷键组合</th>
+<th align="left">实现效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + X</code></td>
+<td align="left">删除当前行</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + D</code></td>
+<td align="left">复制当前行</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + Insert</code> (或右键 Generate)</td>
+<td align="left">生成代码（如 get、set 方法、构造函数等）</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Alt + T</code></td>
+<td align="left">生成 try catch（或者 <code>Alt + Enter</code> 选择）</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + ALT + T</code></td>
+<td align="left">把选中的代码放在 <code>TRY{} IF{} ELSE{}</code> 里</td>
+</tr>
+<tr>
+<td align="left"><code>Ctr + shift + U</code></td>
+<td align="left">实现大小写之间的转化</td>
+</tr>
+<tr>
+<td align="left"><code>ALT + 回车</code></td>
+<td align="left">导入包，自动修正</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + ALT + L</code></td>
+<td align="left">格式化代码</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + ALT + I</code></td>
+<td align="left">自动缩进</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + E</code></td>
+<td align="left">最近更改的代码</td>
+</tr>
+<tr>
+<td align="left"><code>fori</code></td>
+<td align="left">生成 <code>for (int i = 0; i &lt; ; i++) {}</code></td>
+</tr>
+<tr>
+<td align="left"><code>Alt + ←/→ 键</code></td>
+<td align="left">实现窗口左右更换（多窗口）</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + 鼠标点击</code></td>
+<td align="left">快速找到成员变量的出处</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + F6</code></td>
+<td align="left">重构 &#x2F; 重命名（包、类、方法、变量、甚至注释等）</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + Q</code></td>
+<td align="left">查看当前方法的声明</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Alt + V</code></td>
+<td align="left">自动创建变量（<code>new 对象();</code> 之后选择按快捷键）</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + O</code></td>
+<td align="left">重写方法</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + I</code></td>
+<td align="left">实现方法</td>
+</tr>
+<tr>
+<td align="left"><code>ALT + /</code></td>
+<td align="left">代码提示</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + R</code></td>
+<td align="left">在当前项目中替换指定内容</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + E</code></td>
+<td align="left">最近编辑的文件列表</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + P</code></td>
+<td align="left">显示方法参数信息</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + Insert</code></td>
+<td align="left">查看历史复制记录（IDEA 可保留 100 条）</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="查找相关快捷键"><a href="#查找相关快捷键" class="headerlink" title="查找相关快捷键"></a><strong>查找相关快捷键</strong></h3><table>
+<thead>
+<tr>
+<th align="left">快捷键</th>
+<th align="left">介绍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + F</code></td>
+<td align="left">在当前文件进行文本查找</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + R</code></td>
+<td align="left">在当前文件进行文本替换</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + Ctrl + F</code></td>
+<td align="left">在项目中进行文本查找</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + Ctrl + R</code></td>
+<td align="left">在项目中进行文本替换</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + Shift</code></td>
+<td align="left">快速搜索</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + N</code></td>
+<td align="left">查找 class</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + N</code></td>
+<td align="left">查找文件</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + Alt + N</code></td>
+<td align="left">查找 symbol（查找某个方法名）</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="跳转与切换相关快捷键"><a href="#跳转与切换相关快捷键" class="headerlink" title="跳转与切换相关快捷键"></a><strong>跳转与切换相关快捷键</strong></h3><table>
+<thead>
+<tr>
+<th align="left">快捷键</th>
+<th align="left">介绍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + E</code></td>
+<td align="left">最近文件</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Tab</code></td>
+<td align="left">切换文件</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Alt + ←/→</code></td>
+<td align="left">跳转历史光标所在处</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + ←/→ 方向键</code></td>
+<td align="left">切换子 tab</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + G</code></td>
+<td align="left">跳转到指定行号（Go to）</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="编码相关快捷键"><a href="#编码相关快捷键" class="headerlink" title="编码相关快捷键"></a><strong>编码相关快捷键</strong></h3><table>
+<thead>
+<tr>
+<th align="left">快捷键</th>
+<th align="left">介绍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + W</code></td>
+<td align="left">快速选中</td>
+</tr>
+<tr>
+<td align="left"><code>(Shift + Ctrl) + Alt + J</code></td>
+<td align="left">快速选中同文本</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + C</code> &#x2F; <code>Ctrl + X</code> &#x2F; <code>Ctrl + D</code></td>
+<td align="left">快速复制或剪切</td>
+</tr>
+<tr>
+<td align="left">多行选中 <code>Tab</code> &#x2F; <code>Shift + Tab</code></td>
+<td align="left">缩进 &#x2F; 反缩进</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Y</code></td>
+<td align="left">删除整行</td>
+</tr>
+<tr>
+<td align="left">滚轮点击变量&#x2F;方法&#x2F;类</td>
+<td align="left">快速进入定义处</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + 点击 Tab</code></td>
+<td align="left">快速关闭 tab</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Z</code> &#x2F; <code>Ctrl + Shift + Z</code></td>
+<td align="left">撤销 &#x2F; 取消撤销</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + Enter</code></td>
+<td align="left">自动收尾，代码自动补全</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + Enter</code></td>
+<td align="left">快速修复（根据上下文提供修复建议）</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + ↑/↓</code></td>
+<td align="left">方法快速跳转</td>
+</tr>
+<tr>
+<td align="left"><code>F2</code></td>
+<td align="left">跳转到下一个高亮错误或警告位置</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + Insert</code></td>
+<td align="left">代码自动生成（set&#x2F;get、构造函数、toString 等）</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + L</code></td>
+<td align="left">格式化代码</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + F6</code></td>
+<td align="left">快速修改方法名、变量名、文件名、类名等</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + F6</code></td>
+<td align="left">快速修改方法签名</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="代码阅读相关快捷键"><a href="#代码阅读相关快捷键" class="headerlink" title="代码阅读相关快捷键"></a><strong>代码阅读相关快捷键</strong></h3><table>
+<thead>
+<tr>
+<th align="left">快捷键</th>
+<th align="left">介绍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + P</code></td>
+<td align="left">方法参数提示显示</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + i</code></td>
+<td align="left">在当前类中弹出一个查看窗口</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + F7</code></td>
+<td align="left">列出变量在哪些地方被使用</td>
+</tr>
+<tr>
+<td align="left">光标在子类接口名，<code>Ctrl + U</code></td>
+<td align="left">跳到父类接口</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + F1 + 1</code>，<code>Esc</code></td>
+<td align="left">（未提供具体描述）</td>
+</tr>
+<tr>
+<td align="left"><code>(Shift) + Ctrl + +/-</code></td>
+<td align="left">代码块折叠 &#x2F; 展开</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + ←/→</code></td>
+<td align="left">移动窗口分割线</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + (Alt) + B</code></td>
+<td align="left">跳转到方法定义 &#x2F; 实现</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + H</code></td>
+<td align="left">查看类的层级关系</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + F12</code></td>
+<td align="left">Show Members（类成员快速显示）</td>
+</tr>
+</tbody></table>
+<hr>
+]]></content>
+      <tags>
+        <tag>keyshort</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>windows安装scoop</title>
+    <url>/2025/10/03/scoop/scoop/</url>
+    <content><![CDATA[<h2 id="步骤一：设置自定义安装目录的环境变量"><a href="#步骤一：设置自定义安装目录的环境变量" class="headerlink" title="步骤一：设置自定义安装目录的环境变量"></a>步骤一：设置自定义安装目录的环境变量</h2><p>在安装 Scoop 之前，你需要定义一个名为 <code>$SCOOP</code> 的环境变量，它将指定所有 Scoop 应用程序的安装根目录。</p>
+<ol>
+<li><u><strong>管理员</strong></u>身份打开 <strong>PowerShell</strong>。</li>
+</ol>
+<span id="more"></span>
+<ol start="2">
+<li><p>运行以下命令来设置环境变量。这里我们以将 Scoop 安装在 <code>D:\Scoop</code> 为例。你可以将 <code>&#39;D:\Scoop&#39;</code> 替换为你想要的任何路径。</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 这一行设置了所有应用的安装根目录，例如 D:\Scoop</span></span><br><span class="line">[<span class="type">Environment</span>]::SetEnvironmentVariable(<span class="string">&#x27;SCOOP&#x27;</span>, <span class="string">&#x27;D:\Scoop&#x27;</span>, <span class="string">&#x27;User&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><em>(可选) 如果你也希望全局安装（供所有用户使用）的目录不同，可以设置 <code>SCOOP_GLOBAL</code>：</em></p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 这一行设置了全局应用的安装根目录，例如 D:\GlobalScoop</span></span><br><span class="line">[<span class="type">Environment</span>]::SetEnvironmentVariable(<span class="string">&#x27;SCOOP_GLOBAL&#x27;</span>, <span class="string">&#x27;D:\GlobalScoop&#x27;</span>, <span class="string">&#x27;User&#x27;</span>)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>关闭并重新打开</strong>一个新的 <strong>PowerShell</strong> 窗口，以确保环境变量的更改生效。</p>
+</li>
+</ol>
+<hr>
+<h2 id="步骤二：安装-Scoop"><a href="#步骤二：安装-Scoop" class="headerlink" title="步骤二：安装 Scoop"></a>步骤二：安装 Scoop</h2><p>在新打开<u><strong>普通用户</strong></u>的 PowerShell 窗口中，执行 Scoop 的安装脚本。</p>
+<ol>
+<li><p><strong>允许本地脚本执行</strong>：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Set-ExecutionPolicy</span> RemoteSigned <span class="literal">-Scope</span> CurrentUser</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>安装 Scoop</strong>：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">iwr</span> <span class="literal">-useb</span> https://gitee.com/scoop<span class="literal">-installer</span>/scoop/tree/master/bin/install.ps1 | <span class="built_in">iex</span></span><br></pre></td></tr></table></figure></li>
+</ol>
+<p><strong>安装结果：</strong></p>
+<ul>
+<li><strong>Scoop 的核心文件</strong>会被安装在你自定义的 <code>$SCOOP</code> 路径下，例如 <code>D:\Scoop\shims</code>。</li>
+<li>在安装过程中，Scoop 会自动将 <strong><code>D:\Scoop\shims</code></strong> 添加到你的用户 <strong><code>Path</code></strong> 环境变量中。这个 <code>shims</code> 目录包含了所有通过 Scoop 安装的应用程序的快捷方式（可执行文件），使得你可以在任何地方直接运行它们。</li>
+</ul>
+<hr>
+<h2 id="步骤三：验证安装和-Path-环境变量"><a href="#步骤三：验证安装和-Path-环境变量" class="headerlink" title="步骤三：验证安装和 Path 环境变量"></a>步骤三：验证安装和 Path 环境变量</h2><p>你可以通过以下步骤来确认一切都已正确设置。</p>
+<ol>
+<li><p><strong>验证安装目录</strong>：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$env:SCOOP</span></span><br></pre></td></tr></table></figure>
+
+<p>输出应该显示你设置的自定义路径，例如 <code>D:\Scoop</code>。</p>
+</li>
+<li><p><strong>验证 Path 变量</strong>：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$env:Path</span></span><br></pre></td></tr></table></figure>
+
+<p>在输出的一长串路径中，你应该能找到你自定义的 <strong><code>D:\Scoop\shims</code></strong> 路径。</p>
+</li>
+<li><p><strong>验证 Scoop 命令</strong>：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop help</span><br></pre></td></tr></table></figure>
+
+<p>如果显示 Scoop 的帮助信息，则说明安装成功，并且 <code>Path</code> 环境变量已正确配置。</p>
+</li>
+</ol>
+<hr>
+<h2 id="步骤四：将-Scoop-的源更改为-Gitee"><a href="#步骤四：将-Scoop-的源更改为-Gitee" class="headerlink" title="步骤四：将 Scoop 的源更改为 Gitee"></a>步骤四：将 Scoop 的源更改为 Gitee</h2><h3 id="1-更改-Scoop-安装源"><a href="#1-更改-Scoop-安装源" class="headerlink" title="1. 更改 Scoop 安装源"></a>1. 更改 Scoop 安装源</h3><p>首先，使用以下命令将 Scoop 的默认源更改为 Gitee 镜像：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop config SCOOP_REPO https://gitee.com/scoop<span class="literal">-installer</span>/scoop</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-更改应用源"><a href="#2-更改应用源" class="headerlink" title="2. 更改应用源"></a>2. 更改应用源</h3><p>然后，更新 Scoop 应用的默认源为 Gitee 的镜像：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop bucket add main https://gitee.com/scoop<span class="literal">-installer</span>/main.git</span><br><span class="line">scoop bucket add extras https://gitee.com/scoop<span class="literal">-installer</span>/extras.git</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-重新安装-Scoop"><a href="#3-重新安装-Scoop" class="headerlink" title="3. 重新安装 Scoop"></a>3. 重新安装 Scoop</h3><p>如果你已经安装过 Scoop，可以执行以下命令来确保 Scoop 使用的是新的源：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">irm</span> get.scoop.sh | <span class="built_in">iex</span></span><br></pre></td></tr></table></figure>
+
+<p>该命令会从 Gitee 上拉取 Scoop 的安装脚本。</p>
+<h3 id="4-确认源是否修改成功"><a href="#4-确认源是否修改成功" class="headerlink" title="4. 确认源是否修改成功"></a>4. 确认源是否修改成功</h3><p>你可以通过以下命令来查看当前的 Scoop 源：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop config</span><br></pre></td></tr></table></figure>
+
+<p>你应该能看到 <code>SCOOP_REPO</code> 被设置为 Gitee 镜像的地址，类似这样：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">SCOOP_REPO = https://gitee.com/scoop<span class="literal">-installer</span>/scoop</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-安装-更新应用"><a href="#5-安装-更新应用" class="headerlink" title="5. 安装&#x2F;更新应用"></a>5. 安装&#x2F;更新应用</h3><p>现在你可以使用 Gitee 镜像来安装和更新应用：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop update</span><br><span class="line">scoop install &lt;app_name&gt;</span><br></pre></td></tr></table></figure>
+
+<p>这样就将 Scoop 配置为使用 Gitee 镜像了。</p>
+<h3 id="6-查找相关应用"><a href="#6-查找相关应用" class="headerlink" title="6. 查找相关应用"></a>6. 查找相关应用</h3><p>你可以在 <a href="https://scoop.sh/">Scoop 官方网站</a> 上查找相关应用。</p>
+<hr>
+]]></content>
+      <tags>
+        <tag>scoop</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Advanced search techniques</title>
+    <url>/en/2025/09/30/automate/SearchSkills/</url>
+    <content><![CDATA[<h2 id="Google-advanced-search-operator-cheat-sheet"><a href="#Google-advanced-search-operator-cheat-sheet" class="headerlink" title="Google advanced search operator cheat sheet:"></a>Google advanced search operator cheat sheet:</h2><span id="more"></span>
+
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Syntax</th>
+<th>Description</th>
+<th>Example</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>+</td>
+<td>AND (must contain both)</td>
+<td>search + engine</td>
+<td>Pages containing both “search” and “engine”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OR</td>
+<td>OR (contains either one)</td>
+<td>search OR engine</td>
+<td>Pages containing “search” or “engine”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>-</td>
+<td>Exclude a specific word</td>
+<td>search engine -baidu</td>
+<td>“search engine” pages that do not contain “baidu”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>“ “</td>
+<td>Exact phrase match</td>
+<td>“search engine”</td>
+<td>Pages matching the exact phrase “search engine”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>*</td>
+<td>Wildcard (matches any character)</td>
+<td>se* engine</td>
+<td>Fuzzy search where * stands for any characters</td>
+</tr>
+<tr>
+<td>6</td>
+<td>@</td>
+<td>Social media account search</td>
+<td>trump @twitter</td>
+<td>Content mentioning @trump on Twitter</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$</td>
+<td>Price search</td>
+<td>camera $400</td>
+<td>Camera-related pages priced at $400</td>
+</tr>
+<tr>
+<td>8</td>
+<td>#</td>
+<td>Hashtag search</td>
+<td>#throwbackthursday</td>
+<td>Pages containing the specified hashtag</td>
+</tr>
+<tr>
+<td>9</td>
+<td>..</td>
+<td>Numeric range search</td>
+<td>camera $500..$1000</td>
+<td>Camera pages priced between $500 and $1000</td>
+</tr>
+<tr>
+<td>10</td>
+<td>filetype:</td>
+<td>Restrict to a file type</td>
+<td>C++ filetype:pdf</td>
+<td>C++ tutorials in PDF format</td>
+</tr>
+<tr>
+<td>11</td>
+<td>site:</td>
+<td>Restrict to a site</td>
+<td>C++ site:zhihu.com</td>
+<td>C++ related pages on Zhihu</td>
+</tr>
+<tr>
+<td>12</td>
+<td>cache:</td>
+<td>View the cached version of a page</td>
+<td>cache:weibo.com</td>
+<td>Google’s cached copy of Weibo</td>
+</tr>
+<tr>
+<td>13</td>
+<td>info:</td>
+<td>Get site information</td>
+<td>info:github.com</td>
+<td>Basic information about the GitHub website</td>
+</tr>
+<tr>
+<td>14</td>
+<td>related:</td>
+<td>Find related websites</td>
+<td>related:sina.com</td>
+<td>Sites structurally similar to Sina</td>
+</tr>
+<tr>
+<td>15</td>
+<td>link:</td>
+<td>Find backlinks</td>
+<td>link:csdn.net</td>
+<td>All pages linking to CSDN</td>
+</tr>
+<tr>
+<td>16</td>
+<td>inurl:</td>
+<td>Keyword must appear in the URL</td>
+<td>inurl:search engine</td>
+<td>Pages whose URL contains “search engine”</td>
+</tr>
+<tr>
+<td>17</td>
+<td>intitle:</td>
+<td>Keyword must appear in the title</td>
+<td>intitle:search engine</td>
+<td>Pages whose title contains “search engine”</td>
+</tr>
+<tr>
+<td>18</td>
+<td>intext:</td>
+<td>Keyword must appear in the body</td>
+<td>SEO intext:search engine</td>
+<td>SEO pages whose body contains “search engine”</td>
+</tr>
+<tr>
+<td>19</td>
+<td>inanchor:</td>
+<td>Keyword must appear in anchor text</td>
+<td>inanchor:frontend</td>
+<td>Pages whose link text contains “frontend”</td>
+</tr>
+<tr>
+<td>20</td>
+<td>allinurl:</td>
+<td>URL contains multiple keywords</td>
+<td>allinurl:SEO optimization</td>
+<td>Pages whose URL contains both SEO and optimization</td>
+</tr>
+<tr>
+<td>21</td>
+<td>allintitle:</td>
+<td>Title contains multiple keywords</td>
+<td>allintitle:SEO optimization</td>
+<td>Pages whose title contains both SEO and optimization</td>
+</tr>
+<tr>
+<td>22</td>
+<td>allintext:</td>
+<td>Body contains multiple keywords</td>
+<td>allintext:SEO optimization</td>
+<td>Pages whose body contains both SEO and optimization</td>
+</tr>
+<tr>
+<td>23</td>
+<td>allinanchor:</td>
+<td>Anchor text contains multiple keywords</td>
+<td>allinanchor:SEO optimization</td>
+<td>Pages whose anchor text contains both SEO and optimization</td>
+</tr>
+<tr>
+<td>24</td>
+<td>weather:</td>
+<td>Weather &#x2F; time lookup</td>
+<td>weather:beijing</td>
+<td>Weather information for Beijing</td>
+</tr>
+<tr>
+<td>25</td>
+<td>music&#x2F;songs:</td>
+<td>Music search</td>
+<td>jay chou music</td>
+<td>The music list of Jay Chou</td>
+</tr>
+</tbody></table>
+<p>Notes:</p>
+<ol>
+<li>The colon must be a half-width (ASCII) colon with no space after it.</li>
+<li>Separate the operator from the keyword with a space (for example <code>C++ filetype:pdf</code>).</li>
+<li>Operators can be combined (for example <code>allintitle:machine learning beginner site:zhihu.com</code>).</li>
+</ol>
+]]></content>
+      <tags>
+        <tag>SearchSkills</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Fix for the broken Weibo image host</title>
+    <url>/en/2025/04/11/blog/ImageHost/</url>
+    <content><![CDATA[<h4 id="Download-BlogHelper-Browse-1-0-30-at-SourceForge-net"><a href="#Download-BlogHelper-Browse-1-0-30-at-SourceForge-net" class="headerlink" title="Download BlogHelper - Browse &#x2F;1.0.30 at SourceForge.net"></a>Download <a href="https://sourceforge.net/projects/bloghelper.mirror/files/1.0.30/">BlogHelper - Browse &#x2F;1.0.30 at SourceForge.net</a></h4><span id="more"></span>
+
+<h4 id="Log-in-to-your-Weibo-account-then-start-the-Sina-image-host-as-shown-below"><a href="#Log-in-to-your-Weibo-account-then-start-the-Sina-image-host-as-shown-below" class="headerlink" title="Log in to your Weibo account, then start the Sina image host as shown below"></a>Log in to your Weibo account, then start the Sina image host as shown below</h4><p><img src="https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0eg6z69jdj308105374f.jpg" alt="Start the Sina image host"></p>
+<h4 id="Upload-an-md-file-that-references-local-images-edit-the-md-file-with-Typora-first-and-get-back-an-md-file-with-the-image-links-replaced"><a href="#Upload-an-md-file-that-references-local-images-edit-the-md-file-with-Typora-first-and-get-back-an-md-file-with-the-image-links-replaced" class="headerlink" title="Upload an md file that references local images (edit the md file with Typora first) and get back an md file with the image links replaced"></a>Upload an md file that references local images (edit the md file with <a href="https://typoraio.cn/">Typora</a> first) and get back an md file with the image links replaced</h4><p><img src="https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0eg6zboy0j306t05fgls.jpg" alt="Upload images to the Sina image host"></p>
+<h4 id="Modify-the-image-URLs-in-the-resulting-md-file"><a href="#Modify-the-image-URLs-in-the-resulting-md-file" class="headerlink" title="Modify the image URLs in the resulting md file"></a>Modify the image URLs in the resulting md file</h4><blockquote>
+<p>For example, the returned image URL is: <code>http://ww3.sinaimg.cn/large/008qTdeRly1i0edw9eafdj31ao0t6q42.jpg</code>, which cannot be accessed normally.</p>
+<p>Change it to <code>https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0edw9eafdj31ao0t6q42.jpg</code></p>
+<p>In other words, replace the prefix <code>http://ww3.sinaimg.cn</code> with <code>https://cdn.cdnjson.com/tvax3.sinaimg.cn</code>.</p>
+</blockquote>
+]]></content>
+      <tags>
+        <tag>blog</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Using Playwright in Node.js</title>
+    <url>/en/2025/02/03/automate/Playwright/</url>
+    <content><![CDATA[<h3 id="Install-Playwright"><a href="#Install-Playwright" class="headerlink" title="Install Playwright"></a>Install Playwright</h3><blockquote>
+<p>First, make sure <strong>Node.js</strong> is installed. Use the following commands to check whether Node.js is available:</p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node -v</span><br><span class="line">npm -v</span><br></pre></td></tr></table></figure>
+
+<span id="more"></span>
+
+<blockquote>
+<p>If Node.js is not installed, download and install the latest version from the <a href="https://nodejs.org/">official Node.js website</a>.</p>
+</blockquote>
+<h3 id="Initialize-a-Node-js-project"><a href="#Initialize-a-Node-js-project" class="headerlink" title="Initialize a Node.js project"></a><strong>Initialize a Node.js project</strong></h3><blockquote>
+<p>If you have not created a Node.js project yet, initialize a new one with the following commands:</p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> my-playwright-project</span><br><span class="line"><span class="built_in">cd</span> my-playwright-project</span><br><span class="line">npm init -y</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>This creates a <code>package.json</code> file that manages your project dependencies.</p>
+</blockquote>
+<h3 id="Install-Playwright-1"><a href="#Install-Playwright-1" class="headerlink" title="Install Playwright"></a><strong>Install Playwright</strong></h3><p>You can install Playwright with either <strong>npm</strong> or <strong>yarn</strong>. Run the following command to install Playwright together with its browser dependencies:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>By default Playwright installs the required browser binaries (Chromium, Firefox and WebKit), so the download is fairly large. If you only need a specific browser, you can install the corresponding package instead:</p>
+</blockquote>
+<ul>
+<li><p><strong>Chromium only</strong>:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-chromium</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>Firefox only</strong>:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-firefox</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>WebKit only</strong>:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-webkit</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h3 id="Verify-the-installation"><a href="#Verify-the-installation" class="headerlink" title="Verify the installation"></a><strong>Verify the installation</strong></h3><blockquote>
+<p>Once installed, you can create a simple script to check that Playwright works correctly.</p>
+</blockquote>
+<blockquote>
+<p>Create a file named <code>test.js</code> and add the following content:</p>
+</blockquote>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">const</span> &#123; chromium &#125; = <span class="built_in">require</span>(<span class="string">&quot;playwright&quot;</span>);</span><br><span class="line"></span><br><span class="line">(<span class="title function_">async</span> () =&gt; &#123;</span><br><span class="line">  <span class="comment">// Launch the browser</span></span><br><span class="line">  <span class="keyword">const</span> browser = <span class="keyword">await</span> chromium.<span class="title function_">launch</span>(&#123; <span class="attr">headless</span>: <span class="literal">false</span> &#125;);</span><br><span class="line">  <span class="keyword">const</span> page = <span class="keyword">await</span> browser.<span class="title function_">newPage</span>();</span><br><span class="line"></span><br><span class="line">  <span class="comment">// Open a page</span></span><br><span class="line">  <span class="keyword">await</span> page.<span class="title function_">goto</span>(<span class="string">&quot;https://example.com&quot;</span>);</span><br><span class="line"></span><br><span class="line">  <span class="comment">// Save a screenshot</span></span><br><span class="line">  <span class="keyword">await</span> page.<span class="title function_">screenshot</span>(&#123; <span class="attr">path</span>: <span class="string">&quot;example.png&quot;</span> &#125;);</span><br><span class="line"></span><br><span class="line">  <span class="comment">// Close the browser</span></span><br><span class="line">  <span class="keyword">await</span> browser.<span class="title function_">close</span>();</span><br><span class="line">&#125;)();</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>Then run the script:</p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node test.js</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>If everything works, Playwright launches a Chromium instance, opens <code>https://example.com</code> and saves a screenshot to <code>example.png</code>.</p>
+</blockquote>
+<h3 id="Common-issues"><a href="#Common-issues" class="headerlink" title="Common issues"></a><strong>Common issues</strong></h3><ul>
+<li>If the browser binary download fails during installation, make sure your network connection is working and that no firewall or proxy is blocking the download.</li>
+<li>Playwright downloads Chromium, Firefox and WebKit automatically during installation. If you do not need a particular browser you can remove it manually, or install only the specific browser you need.</li>
+</ul>
+<hr>
+<blockquote>
+<p>Following these steps, you can successfully install and use Playwright for browser automation in a Node.js environment.</p>
+</blockquote>
+]]></content>
+      <tags>
+        <tag>BrowserAutomation</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Configure the Git username and email</title>
+    <url>/en/2025/05/14/git/GitUser/</url>
+    <content><![CDATA[<h3 id="Global-configuration"><a href="#Global-configuration" class="headerlink" title="Global configuration"></a>Global configuration</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global user.name <span class="string">&quot;Your Name&quot;</span></span><br><span class="line">git config --global user.email <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
+
+<span id="more"></span>
+
+<h3 id="Remove-the-global-configuration"><a href="#Remove-the-global-configuration" class="headerlink" title="Remove the global configuration"></a>Remove the global configuration</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --global --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
+
+<h3 id="Remove-the-system-wide-configuration"><a href="#Remove-the-system-wide-configuration" class="headerlink" title="Remove the system-wide configuration"></a>Remove the system-wide configuration</h3><p>The system configuration affects every Git repository of every user on the machine, so be careful when changing it. To remove the username and email from the system configuration, run:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --system --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --system --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
+
+<h3 id="View-the-global-configuration"><a href="#View-the-global-configuration" class="headerlink" title="View the global configuration"></a>View the global configuration</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --list</span><br></pre></td></tr></table></figure>
+
+<h3 id="View-the-system-wide-configuration"><a href="#View-the-system-wide-configuration" class="headerlink" title="View the system-wide configuration"></a>View the system-wide configuration</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --system --list</span><br></pre></td></tr></table></figure>]]></content>
+      <tags>
+        <tag>git</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Install Scoop on Windows</title>
+    <url>/en/2025/10/03/scoop/scoop/</url>
+    <content><![CDATA[<h2 id="Step-1-Set-the-environment-variable-for-a-custom-install-directory"><a href="#Step-1-Set-the-environment-variable-for-a-custom-install-directory" class="headerlink" title="Step 1: Set the environment variable for a custom install directory"></a>Step 1: Set the environment variable for a custom install directory</h2><p>Before installing Scoop you need to define an environment variable named <code>$SCOOP</code>, which specifies the root directory where all Scoop applications are installed.</p>
+<ol>
+<li>Open <strong>PowerShell</strong> as <u><strong>Administrator</strong></u>.</li>
+</ol>
+<span id="more"></span>
+<ol start="2">
+<li><p>Run the following command to set the environment variable. Here we install Scoop under <code>D:\Scoop</code> as an example. You can replace <code>&#39;D:\Scoop&#39;</code> with any path you like.</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="comment"># This line sets the install root for all applications, e.g. D:\Scoop</span></span><br><span class="line">[<span class="type">Environment</span>]::SetEnvironmentVariable(<span class="string">&#x27;SCOOP&#x27;</span>, <span class="string">&#x27;D:\Scoop&#x27;</span>, <span class="string">&#x27;User&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><em>(Optional) If you also want a different directory for global installs (shared by all users), you can set <code>SCOOP_GLOBAL</code>:</em></p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="comment"># This line sets the install root for global applications, e.g. D:\GlobalScoop</span></span><br><span class="line">[<span class="type">Environment</span>]::SetEnvironmentVariable(<span class="string">&#x27;SCOOP_GLOBAL&#x27;</span>, <span class="string">&#x27;D:\GlobalScoop&#x27;</span>, <span class="string">&#x27;User&#x27;</span>)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>Close and reopen</strong> a new <strong>PowerShell</strong> window so the environment variable change takes effect.</p>
+</li>
+</ol>
+<hr>
+<h2 id="Step-2-Install-Scoop"><a href="#Step-2-Install-Scoop" class="headerlink" title="Step 2: Install Scoop"></a>Step 2: Install Scoop</h2><p>In the newly opened PowerShell window of an <u><strong>ordinary user</strong></u>, run the Scoop installation script.</p>
+<ol>
+<li><p><strong>Allow local script execution</strong>:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Set-ExecutionPolicy</span> RemoteSigned <span class="literal">-Scope</span> CurrentUser</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>Install Scoop</strong>:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">iwr</span> <span class="literal">-useb</span> https://gitee.com/scoop<span class="literal">-installer</span>/scoop/tree/master/bin/install.ps1 | <span class="built_in">iex</span></span><br></pre></td></tr></table></figure></li>
+</ol>
+<p><strong>Installation result:</strong></p>
+<ul>
+<li><strong>Scoop’s core files</strong> are installed under your custom <code>$SCOOP</code> path, for example <code>D:\Scoop\shims</code>.</li>
+<li>During installation, Scoop automatically adds <strong><code>D:\Scoop\shims</code></strong> to your user <strong><code>Path</code></strong> environment variable. This <code>shims</code> directory contains the shortcuts (executables) of every application installed through Scoop, so you can run them from anywhere.</li>
+</ul>
+<hr>
+<h2 id="Step-3-Verify-the-installation-and-the-Path-environment-variable"><a href="#Step-3-Verify-the-installation-and-the-Path-environment-variable" class="headerlink" title="Step 3: Verify the installation and the Path environment variable"></a>Step 3: Verify the installation and the Path environment variable</h2><p>You can confirm that everything is configured correctly with the following steps.</p>
+<ol>
+<li><p><strong>Verify the install directory</strong>:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$env:SCOOP</span></span><br></pre></td></tr></table></figure>
+
+<p>The output should show your custom path, for example <code>D:\Scoop</code>.</p>
+</li>
+<li><p><strong>Verify the Path variable</strong>:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$env:Path</span></span><br></pre></td></tr></table></figure>
+
+<p>Among the long list of paths in the output you should be able to find your custom <strong><code>D:\Scoop\shims</code></strong> path.</p>
+</li>
+<li><p><strong>Verify the Scoop command</strong>:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop help</span><br></pre></td></tr></table></figure>
+
+<p>If the Scoop help text is shown, the installation succeeded and the <code>Path</code> environment variable is configured correctly.</p>
+</li>
+</ol>
+<hr>
+<h2 id="Step-4-Switch-Scoop’s-source-to-Gitee"><a href="#Step-4-Switch-Scoop’s-source-to-Gitee" class="headerlink" title="Step 4: Switch Scoop’s source to Gitee"></a>Step 4: Switch Scoop’s source to Gitee</h2><h3 id="1-Change-the-Scoop-install-source"><a href="#1-Change-the-Scoop-install-source" class="headerlink" title="1. Change the Scoop install source"></a>1. Change the Scoop install source</h3><p>First, use the following command to switch Scoop’s default source to the Gitee mirror:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop config SCOOP_REPO https://gitee.com/scoop<span class="literal">-installer</span>/scoop</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-Change-the-application-sources"><a href="#2-Change-the-application-sources" class="headerlink" title="2. Change the application sources"></a>2. Change the application sources</h3><p>Next, update Scoop’s default application sources to the Gitee mirrors:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop bucket add main https://gitee.com/scoop<span class="literal">-installer</span>/main.git</span><br><span class="line">scoop bucket add extras https://gitee.com/scoop<span class="literal">-installer</span>/extras.git</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-Reinstall-Scoop"><a href="#3-Reinstall-Scoop" class="headerlink" title="3. Reinstall Scoop"></a>3. Reinstall Scoop</h3><p>If Scoop is already installed, run the following command to make sure Scoop uses the new source:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">irm</span> get.scoop.sh | <span class="built_in">iex</span></span><br></pre></td></tr></table></figure>
+
+<p>This command pulls the Scoop installation script from Gitee.</p>
+<h3 id="4-Confirm-that-the-source-was-changed"><a href="#4-Confirm-that-the-source-was-changed" class="headerlink" title="4. Confirm that the source was changed"></a>4. Confirm that the source was changed</h3><p>You can inspect the current Scoop sources with the following command:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop config</span><br></pre></td></tr></table></figure>
+
+<p>You should see <code>SCOOP_REPO</code> set to the Gitee mirror address, similar to this:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">SCOOP_REPO = https://gitee.com/scoop<span class="literal">-installer</span>/scoop</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-Install-update-applications"><a href="#5-Install-update-applications" class="headerlink" title="5. Install &#x2F; update applications"></a>5. Install &#x2F; update applications</h3><p>Now you can use the Gitee mirror to install and update applications:</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">scoop update</span><br><span class="line">scoop install &lt;app_name&gt;</span><br></pre></td></tr></table></figure>
+
+<p>Scoop is now configured to use the Gitee mirror.</p>
+<h3 id="6-Find-applications"><a href="#6-Find-applications" class="headerlink" title="6. Find applications"></a>6. Find applications</h3><p>You can look up applications on the <a href="https://scoop.sh/">official Scoop website</a>.</p>
+<hr>
+]]></content>
+      <tags>
+        <tag>scoop</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Configure SSH keys for Git</title>
+    <url>/en/2025/01/31/git/GitRSA/</url>
+    <content><![CDATA[<h3 id="Generate-a-new-SSH-key"><a href="#Generate-a-new-SSH-key" class="headerlink" title="Generate a new SSH key"></a>Generate a new SSH key</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -C <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
+
+<span id="more"></span>
+
+<h3 id="Test-the-SSH-connection"><a href="#Test-the-SSH-connection" class="headerlink" title="Test the SSH connection"></a>Test the SSH connection</h3><p>Replace <code>your_email@example.com</code> with the email address registered on your Git provider (such as GitHub).</p>
+<p>After running the command, you will be asked where to save the key and to set a passphrase (which may be empty). In most cases you can just press Enter to accept the defaults.</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh -T git@github.com</span><br></pre></td></tr></table></figure>]]></content>
+      <tags>
+        <tag>git</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Common IntelliJ IDEA keyboard shortcuts</title>
+    <url>/en/2025/10/01/idea/keyshort/</url>
+    <content><![CDATA[<h2 id="An-IntelliJ-shortcut-cheat-sheet-covering-core-scenarios-such-as-code-editing-navigation-and-search-refactoring-and-debugging-grouped-by-functional-area"><a href="#An-IntelliJ-shortcut-cheat-sheet-covering-core-scenarios-such-as-code-editing-navigation-and-search-refactoring-and-debugging-grouped-by-functional-area" class="headerlink" title="An IntelliJ shortcut cheat sheet covering core scenarios such as code editing, navigation and search, refactoring and debugging, grouped by functional area:"></a>An IntelliJ shortcut cheat sheet covering core scenarios such as code editing, navigation and search, refactoring and debugging, grouped by functional area:</h2><span id="more"></span>
+<h3 id="1-Basic-editing-shortcuts"><a href="#1-Basic-editing-shortcuts" class="headerlink" title="1. Basic editing shortcuts"></a><strong>1. Basic editing shortcuts</strong></h3><table>
+<thead>
+<tr>
+<th><strong>Shortcut</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>When to use</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl + C</code></td>
+<td>Copy the current line or the selection</td>
+<td>Quickly copy a block of code</td>
+</tr>
+<tr>
+<td><code>Ctrl + V</code></td>
+<td>Paste the content</td>
+<td>Paste copied code or text</td>
+</tr>
+<tr>
+<td><code>Ctrl + X</code></td>
+<td>Cut the current line or the selection</td>
+<td>Move a line of code</td>
+</tr>
+<tr>
+<td><code>Ctrl + D</code></td>
+<td>Duplicate the current line or the selection below it</td>
+<td>Quickly duplicate repeated lines</td>
+</tr>
+<tr>
+<td><code>Ctrl + Y</code></td>
+<td>Delete the current line or the selected lines</td>
+<td>Quickly delete an entire line</td>
+</tr>
+<tr>
+<td><code>Ctrl + Z</code></td>
+<td>Undo the previous operation</td>
+<td>Recover from a mistake</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + Z</code></td>
+<td>Redo (undo the undo)</td>
+<td>Restore an undone operation</td>
+</tr>
+<tr>
+<td><code>Shift + Enter</code></td>
+<td>Insert a blank line below the current line and move the caret there</td>
+<td>Quickly start a new line</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + Enter</code></td>
+<td>Auto-complete the trailing semicolon and start a new line</td>
+<td>Quickly finish the current statement</td>
+</tr>
+</tbody></table>
+<h3 id="2-Code-formatting-and-refactoring"><a href="#2-Code-formatting-and-refactoring" class="headerlink" title="2. Code formatting and refactoring"></a><strong>2. Code formatting and refactoring</strong></h3><table>
+<thead>
+<tr>
+<th><strong>Shortcut</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>When to use</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl + Alt + L</code></td>
+<td>Format code (current file or directory)</td>
+<td>Keep a consistent code style</td>
+</tr>
+<tr>
+<td><code>Ctrl + Alt + O</code></td>
+<td>Optimize imports (remove unused classes)</td>
+<td>Clean up redundant imports</td>
+</tr>
+<tr>
+<td><code>Shift + F6</code></td>
+<td>Rename a file, class, method or variable</td>
+<td>Refactor variable or method names</td>
+</tr>
+<tr>
+<td><code>Ctrl + Alt + V</code></td>
+<td>Introduce a variable (e.g. generate one after <code>new Object()</code>)</td>
+<td>Simplify object instantiation code</td>
+</tr>
+<tr>
+<td><code>Alt + Insert</code></td>
+<td>Generate code (constructors, getters&#x2F;setters, etc.)</td>
+<td>Quickly create JavaBean boilerplate</td>
+</tr>
+<tr>
+<td><code>Ctrl + Alt + T</code></td>
+<td>Surround the selection with <code>if</code>&#x2F;<code>try</code>&#x2F;<code>catch</code> and so on</td>
+<td>Quickly add exception handling or conditionals</td>
+</tr>
+</tbody></table>
+<h3 id="3-Navigation-and-search"><a href="#3-Navigation-and-search" class="headerlink" title="3. Navigation and search"></a><strong>3. Navigation and search</strong></h3><table>
+<thead>
+<tr>
+<th><strong>Shortcut</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>When to use</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl + N</code></td>
+<td>Find a class file by class name</td>
+<td>Quickly locate a Java class</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + N</code></td>
+<td>Find a file by file name (directories need a trailing <code>/</code>)</td>
+<td>Search non-Java files (XML, config files)</td>
+</tr>
+<tr>
+<td><code>Ctrl + F</code></td>
+<td>Search text within the current file</td>
+<td>Find local variables or method references</td>
+</tr>
+<tr>
+<td><code>Ctrl + R</code></td>
+<td>Replace text within the current file</td>
+<td>Change keywords in local code</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + F</code></td>
+<td>Search text across the whole project</td>
+<td>Find global variables or interfaces across files</td>
+</tr>
+<tr>
+<td><code>Ctrl + B</code> &#x2F; <code>Ctrl + Left Click</code></td>
+<td>Jump to the definition of a method&#x2F;variable</td>
+<td>Inspect the underlying implementation</td>
+</tr>
+<tr>
+<td><code>Ctrl + E</code></td>
+<td>Show the list of recently opened files</td>
+<td>Quickly switch between frequently edited files</td>
+</tr>
+<tr>
+<td><code>Alt + ←</code> &#x2F; <code>Alt + →</code></td>
+<td>Switch to the previous&#x2F;next editor</td>
+<td>Quickly move between multiple files</td>
+</tr>
+</tbody></table>
+<h3 id="4-Debugging-and-running"><a href="#4-Debugging-and-running" class="headerlink" title="4. Debugging and running"></a><strong>4. Debugging and running</strong></h3><table>
+<thead>
+<tr>
+<th><strong>Shortcut</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>When to use</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Shift + F9</code></td>
+<td>Start in Debug mode</td>
+<td>Debug a program</td>
+</tr>
+<tr>
+<td><code>Shift + F10</code></td>
+<td>Run the program (non-debug mode)</td>
+<td>Quickly run the current project</td>
+</tr>
+<tr>
+<td><code>F8</code></td>
+<td>Step over a line in Debug mode (does not enter methods)</td>
+<td>Skip unrelated methods and follow the flow</td>
+</tr>
+<tr>
+<td><code>F7</code></td>
+<td>Step into a line in Debug mode (enters methods)</td>
+<td>Inspect the internal logic of a method</td>
+</tr>
+<tr>
+<td><code>F9</code></td>
+<td>Resume execution in Debug mode (until the next breakpoint)</td>
+<td>Quickly jump to the next breakpoint</td>
+</tr>
+<tr>
+<td><code>Ctrl + F8</code></td>
+<td>Toggle a breakpoint on the current line</td>
+<td>Mark a key debugging point</td>
+</tr>
+</tbody></table>
+<h3 id="5-Code-generation-and-templates"><a href="#5-Code-generation-and-templates" class="headerlink" title="5. Code generation and templates"></a><strong>5. Code generation and templates</strong></h3><table>
+<thead>
+<tr>
+<th><strong>Shortcut &#x2F; input</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fori</code> + <code>Tab</code></td>
+<td>Generate a plain for loop</td>
+<td><code>for (int i = 0; i &lt; ; i++) {}</code></td>
+</tr>
+<tr>
+<td><code>Ctrl + J</code></td>
+<td>Insert a custom live template</td>
+<td>Quickly generate preset snippets (e.g. <code>if-else</code>)</td>
+</tr>
+<tr>
+<td><code>/**</code> + <code>Enter</code></td>
+<td>Generate a doc comment template (class or method)</td>
+<td>Automatically add tags such as <code>@param</code> and <code>@return</code></td>
+</tr>
+</tbody></table>
+<h3 id="6-Productivity-shortcuts"><a href="#6-Productivity-shortcuts" class="headerlink" title="6. Productivity shortcuts"></a><strong>6. Productivity shortcuts</strong></h3><table>
+<thead>
+<tr>
+<th><strong>Shortcut</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Benefit</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl + W</code></td>
+<td>Progressive selection of code blocks (press repeatedly to expand)</td>
+<td>Quickly select a method, class or expression</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + U</code></td>
+<td>Toggle the case of the selection</td>
+<td>Quickly convert identifier formats (e.g. <code>userId</code> ↔ <code>USER_ID</code>)</td>
+</tr>
+<tr>
+<td><code>Ctrl + /</code></td>
+<td>Single-line comment (&#x2F;&#x2F;)</td>
+<td>Quickly comment out one line of code</td>
+</tr>
+<tr>
+<td><code>Ctrl + Shift + /</code></td>
+<td>Block comment (&#x2F;* *&#x2F;)</td>
+<td>Comment out a block of code</td>
+</tr>
+<tr>
+<td><code>Alt + Enter</code></td>
+<td>Auto-fix code errors (e.g. import a class, create a variable)</td>
+<td>Resolve syntax errors or apply suggestions</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="Common-code-generation-shortcuts"><a href="#Common-code-generation-shortcuts" class="headerlink" title="Common code generation shortcuts"></a><strong>Common code generation shortcuts</strong></h3><table>
+<thead>
+<tr>
+<th align="left">Shortcut</th>
+<th align="left">Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + X</code></td>
+<td align="left">Delete the current line</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + D</code></td>
+<td align="left">Duplicate the current line</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + Insert</code> (or right-click Generate)</td>
+<td align="left">Generate code (e.g. get&#x2F;set methods, constructors)</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Alt + T</code></td>
+<td align="left">Generate try-catch (or choose via <code>Alt + Enter</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + ALT + T</code></td>
+<td align="left">Wrap the selected code in <code>TRY{} IF{} ELSE{}</code></td>
+</tr>
+<tr>
+<td align="left"><code>Ctr + shift + U</code></td>
+<td align="left">Toggle between upper and lower case</td>
+</tr>
+<tr>
+<td align="left"><code>ALT + Enter</code></td>
+<td align="left">Import a package, auto-fix</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + ALT + L</code></td>
+<td align="left">Format code</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + ALT + I</code></td>
+<td align="left">Auto-indent</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + E</code></td>
+<td align="left">Recently changed code</td>
+</tr>
+<tr>
+<td align="left"><code>fori</code></td>
+<td align="left">Generate <code>for (int i = 0; i &lt; ; i++) {}</code></td>
+</tr>
+<tr>
+<td align="left"><code>Alt + ←/→</code></td>
+<td align="left">Switch between windows (multiple windows)</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Mouse Click</code></td>
+<td align="left">Quickly find where a member variable is declared</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + F6</code></td>
+<td align="left">Refactor &#x2F; rename (packages, classes, methods, variables, even comments)</td>
+</tr>
+<tr>
+<td align="left"><code>CTRL + Q</code></td>
+<td align="left">View the declaration of the current method</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Alt + V</code></td>
+<td align="left">Introduce a variable (press the shortcut after <code>new Object();</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + O</code></td>
+<td align="left">Override a method</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + I</code></td>
+<td align="left">Implement a method</td>
+</tr>
+<tr>
+<td align="left"><code>ALT + /</code></td>
+<td align="left">Code completion</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + R</code></td>
+<td align="left">Replace the specified content in the current project</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + E</code></td>
+<td align="left">List of recently edited files</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + P</code></td>
+<td align="left">Show method parameter information</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + Insert</code></td>
+<td align="left">View clipboard history (IDEA keeps up to 100 entries)</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="Search-related-shortcuts"><a href="#Search-related-shortcuts" class="headerlink" title="Search-related shortcuts"></a><strong>Search-related shortcuts</strong></h3><table>
+<thead>
+<tr>
+<th align="left">Shortcut</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + F</code></td>
+<td align="left">Find text in the current file</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + R</code></td>
+<td align="left">Replace text in the current file</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + Ctrl + F</code></td>
+<td align="left">Find text in the project</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + Ctrl + R</code></td>
+<td align="left">Replace text in the project</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + Shift</code></td>
+<td align="left">Quick search</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + N</code></td>
+<td align="left">Find a class</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + N</code></td>
+<td align="left">Find a file</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + Alt + N</code></td>
+<td align="left">Find a symbol (search for a method name)</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="Navigation-and-switching-shortcuts"><a href="#Navigation-and-switching-shortcuts" class="headerlink" title="Navigation and switching shortcuts"></a><strong>Navigation and switching shortcuts</strong></h3><table>
+<thead>
+<tr>
+<th align="left">Shortcut</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + E</code></td>
+<td align="left">Recent files</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Tab</code></td>
+<td align="left">Switch files</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Alt + ←/→</code></td>
+<td align="left">Jump through cursor history</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + ←/→</code></td>
+<td align="left">Switch sub-tabs</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + G</code></td>
+<td align="left">Go to a specific line number (Go to)</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="Coding-related-shortcuts"><a href="#Coding-related-shortcuts" class="headerlink" title="Coding-related shortcuts"></a><strong>Coding-related shortcuts</strong></h3><table>
+<thead>
+<tr>
+<th align="left">Shortcut</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + W</code></td>
+<td align="left">Quick selection</td>
+</tr>
+<tr>
+<td align="left"><code>(Shift + Ctrl) + Alt + J</code></td>
+<td align="left">Select all occurrences of the same text</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + C</code> &#x2F; <code>Ctrl + X</code> &#x2F; <code>Ctrl + D</code></td>
+<td align="left">Quick copy or cut</td>
+</tr>
+<tr>
+<td align="left">Multi-line selection <code>Tab</code> &#x2F; <code>Shift + Tab</code></td>
+<td align="left">Indent &#x2F; outdent</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Y</code></td>
+<td align="left">Delete the entire line</td>
+</tr>
+<tr>
+<td align="left">Middle-click on a variable&#x2F;method&#x2F;class</td>
+<td align="left">Jump to its definition</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + Click a tab</code></td>
+<td align="left">Quickly close the tab</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Z</code> &#x2F; <code>Ctrl + Shift + Z</code></td>
+<td align="left">Undo &#x2F; redo</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + Enter</code></td>
+<td align="left">Auto-complete the statement and finish the code</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + Enter</code></td>
+<td align="left">Quick fix (context-aware suggestions)</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + ↑/↓</code></td>
+<td align="left">Jump between methods</td>
+</tr>
+<tr>
+<td align="left"><code>F2</code></td>
+<td align="left">Jump to the next highlighted error or warning</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + Insert</code></td>
+<td align="left">Auto-generate code (set&#x2F;get, constructor, toString, etc.)</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + L</code></td>
+<td align="left">Format code</td>
+</tr>
+<tr>
+<td align="left"><code>Shift + F6</code></td>
+<td align="left">Quickly rename a method, variable, file, class, etc.</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + F6</code></td>
+<td align="left">Quickly change a method signature</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="Code-reading-shortcuts"><a href="#Code-reading-shortcuts" class="headerlink" title="Code reading shortcuts"></a><strong>Code reading shortcuts</strong></h3><table>
+<thead>
+<tr>
+<th align="left">Shortcut</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Ctrl + P</code></td>
+<td align="left">Show method parameter hints</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + i</code></td>
+<td align="left">Pop up a quick view window in the current class</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + F7</code></td>
+<td align="left">List where a variable is used</td>
+</tr>
+<tr>
+<td align="left">With the caret on a subclass&#x2F;interface name, <code>Ctrl + U</code></td>
+<td align="left">Jump to the parent class&#x2F;interface</td>
+</tr>
+<tr>
+<td align="left"><code>Alt + F1 + 1</code>, <code>Esc</code></td>
+<td align="left">(No specific description provided)</td>
+</tr>
+<tr>
+<td align="left"><code>(Shift) + Ctrl + +/-</code></td>
+<td align="left">Collapse &#x2F; expand code blocks</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + Shift + ←/→</code></td>
+<td align="left">Move the window splitter</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + (Alt) + B</code></td>
+<td align="left">Jump to the method definition &#x2F; implementation</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + H</code></td>
+<td align="left">View the class hierarchy</td>
+</tr>
+<tr>
+<td align="left"><code>Ctrl + F12</code></td>
+<td align="left">Show Members (quickly show class members)</td>
+</tr>
+</tbody></table>
+<hr>
+]]></content>
+      <tags>
+        <tag>keyshort</tag>
+      </tags>
+  </entry>
+</search>

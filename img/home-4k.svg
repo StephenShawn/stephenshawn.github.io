@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Southern right whale gliding through deep ocean water">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e93b6"/>
+      <stop offset="0.14" stop-color="#176b86"/>
+      <stop offset="0.42" stop-color="#0b3f55"/>
+      <stop offset="0.74" stop-color="#052534"/>
+      <stop offset="1" stop-color="#020c14"/>
+    </linearGradient>
+
+    <radialGradient id="surfaceGlow" cx="0.46" cy="-0.06" r="0.82">
+      <stop offset="0" stop-color="#c9f0ff" stop-opacity="0.52"/>
+      <stop offset="0.38" stop-color="#68c0da" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#0b3f55" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.82">
+      <stop offset="0.42" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#000000" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#000308" stop-opacity="0.7"/>
+    </radialGradient>
+
+    <linearGradient id="rayGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="2160">
+      <stop offset="0" stop-color="#e2f6ff" stop-opacity="0.55"/>
+      <stop offset="0.32" stop-color="#9ed9f0" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#7cc4e0" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="skin" x1="0.08" y1="0" x2="0.32" y2="1">
+      <stop offset="0" stop-color="#07121b"/>
+      <stop offset="0.13" stop-color="#0d2230"/>
+      <stop offset="0.36" stop-color="#153548"/>
+      <stop offset="0.6" stop-color="#1e4d64"/>
+      <stop offset="0.83" stop-color="#2b687e"/>
+      <stop offset="1" stop-color="#3e8499"/>
+    </linearGradient>
+
+    <linearGradient id="flukeSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1f2d"/>
+      <stop offset="0.5" stop-color="#193f53"/>
+      <stop offset="1" stop-color="#2b6379"/>
+    </linearGradient>
+
+    <radialGradient id="eyeGrad" cx="0.34" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#0c1e28"/>
+      <stop offset="0.55" stop-color="#050d14"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+
+    <clipPath id="bodyClip">
+      <path d="M150 152 C300 104 470 92 620 100 C800 110 960 142 1100 192 C1250 242 1360 300 1450 362 C1500 398 1530 412 1560 414 L1560 452 C1520 454 1490 468 1450 500 C1360 566 1250 618 1100 660 C960 702 800 726 620 732 C470 737 300 720 150 666 C58 628 6 522 6 400 C6 286 56 196 150 152 Z"/>
+    </clipPath>
+
+    <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+
+    <filter id="midBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+
+    <filter id="bokeh" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+
+    <filter id="roughEdge" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <filter id="mottle" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.028" numOctaves="5" seed="17" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.11  0 0 0 0 0.17  0 0 0 0.6 0"/>
+    </filter>
+
+    <filter id="caustics" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.0045 0.0075" numOctaves="4" seed="5" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.72  0 0 0 0 0.93  0 0 0 0 1  0 0 0 0.42 0"/>
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#water)"/>
+  <rect width="3840" height="2160" fill="url(#surfaceGlow)"/>
+
+  <g opacity="0.55">
+    <animate attributeName="opacity" values="0.4;0.62;0.46;0.58;0.4" dur="19s" repeatCount="indefinite"/>
+    <rect x="0" y="260" width="3840" height="1900" filter="url(#caustics)" fill="#000"/>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 34 0; 0 0" dur="27s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.5;0.82;0.58;0.88;0.5" dur="16s" repeatCount="indefinite"/>
+    <polygon points="1180,0 1340,0 1830,2160 1400,2160" fill="url(#rayGrad)"/>
+    <polygon points="1520,0 1600,0 1980,2160 1720,2160" fill="url(#rayGrad)" opacity="0.7"/>
+    <polygon points="2180,0 2400,0 2760,2160 2350,2160" fill="url(#rayGrad)"/>
+    <polygon points="2620,0 2700,0 3120,2160 2900,2160" fill="url(#rayGrad)" opacity="0.6"/>
+    <polygon points="860,0 960,0 1180,2160 900,2160" fill="url(#rayGrad)" opacity="0.55"/>
+    <polygon points="3220,0 3420,0 3620,2160 3280,2160" fill="url(#rayGrad)" opacity="0.45"/>
+  </g>
+
+  <path d="M-40 96 C240 52 520 128 820 96 C1140 62 1420 118 1740 84 C2080 48 2380 116 2680 84 C2980 52 3300 118 3880 78 L3880 0 L-40 0 Z" fill="#dff5ff" opacity="0.14" filter="url(#softBlur)"/>
+
+  <ellipse cx="1950" cy="1200" rx="1290" ry="480" fill="#57b2d2" opacity="0.15" filter="url(#softBlur)"/>
+
+  <g transform="translate(783 790) scale(1.15)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -15; 0 2; 0 -9; 0 0" dur="18s" repeatCount="indefinite"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="3 1560 433; -5 1560 433; 3 1560 433" dur="8.5s" repeatCount="indefinite"/>
+        <path d="M1540 420 C1600 388 1700 330 1820 296 C1884 278 1936 286 1954 322 C1930 372 1872 420 1812 452 L1796 458 C1832 486 1868 528 1884 566 C1898 600 1866 626 1814 610 C1720 580 1610 520 1540 452 Z" fill="url(#flukeSkin)"/>
+        <path d="M1560 430 C1610 400 1690 352 1790 320" fill="none" stroke="#8fc6dc" stroke-width="5" opacity="0.16" filter="url(#midBlur)"/>
+      </g>
+
+      <path d="M150 152 C300 104 470 92 620 100 C800 110 960 142 1100 192 C1250 242 1360 300 1450 362 C1500 398 1530 412 1560 414 L1560 452 C1520 454 1490 468 1450 500 C1360 566 1250 618 1100 660 C960 702 800 726 620 732 C470 737 300 720 150 666 C58 628 6 522 6 400 C6 286 56 196 150 152 Z" fill="url(#skin)"/>
+
+      <g clip-path="url(#bodyClip)">
+        <rect x="0" y="52" width="1600" height="330" fill="#01070d" opacity="0.5" filter="url(#midBlur)"/>
+        <ellipse cx="800" cy="712" rx="500" ry="74" fill="#e4f0f8" opacity="0.42" filter="url(#midBlur)"/>
+        <ellipse cx="640" cy="660" rx="230" ry="46" fill="#f2f8fc" opacity="0.3" filter="url(#midBlur)"/>
+        <rect x="0" y="60" width="1600" height="700" filter="url(#mottle)" fill="#000"/>
+        <rect x="0" y="60" width="1600" height="700" filter="url(#caustics)" opacity="0.18" fill="#000"/>
+      </g>
+
+      <path d="M172 178 C342 120 502 110 662 118 C832 128 982 160 1112 206 C1242 252 1352 304 1442 364" fill="none" stroke="#a8dbef" stroke-width="11" stroke-linecap="round" opacity="0.2" filter="url(#midBlur)"/>
+
+      <path d="M124 664 C322 724 522 740 702 734 C902 728 1102 692 1242 632" fill="none" stroke="#d6ecf9" stroke-width="9" stroke-linecap="round" opacity="0.16" filter="url(#midBlur)"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-3 604 660; 3 604 660; -3 604 660" dur="7.5s" repeatCount="indefinite"/>
+        <path d="M604 660 C660 700 706 760 720 818 C726 850 698 868 664 856 C616 840 576 782 566 722 C562 686 578 668 604 660 Z" fill="url(#flukeSkin)"/>
+        <path d="M612 672 C652 706 690 758 702 806" fill="none" stroke="#9fd3e8" stroke-width="5" opacity="0.18" filter="url(#midBlur)"/>
+      </g>
+
+      <path d="M16 468 C96 444 210 408 330 392 C400 384 452 386 486 396" fill="none" stroke="#030b12" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+
+      <g>
+        <ellipse cx="505" cy="358" rx="14" ry="13" fill="#08161f" opacity="0.85"/>
+        <ellipse cx="505" cy="358" rx="9" ry="9" fill="url(#eyeGrad)"/>
+        <circle cx="501" cy="354" r="3" fill="#a8dbef" opacity="0.55"/>
+      </g>
+
+      <g filter="url(#roughEdge)" fill="#f2f6f8">
+        <path d="M34 250 C52 208 104 186 162 182 C216 178 254 198 262 228 C244 252 190 264 136 260 C88 256 48 262 34 250 Z" opacity="0.86"/>
+        <path d="M470 336 C486 318 520 314 540 330 C552 344 540 364 516 368 C490 372 470 356 470 336 Z" opacity="0.72"/>
+        <path d="M40 512 C60 494 92 492 106 506 C118 520 104 540 78 542 C52 544 32 530 40 512 Z" opacity="0.68"/>
+        <path d="M120 566 C140 552 172 552 184 566 C194 580 178 596 152 596 C126 596 110 582 120 566 Z" opacity="0.6"/>
+        <path d="M196 612 C212 600 240 602 250 614 C258 626 242 638 220 638 C200 638 188 626 196 612 Z" opacity="0.5"/>
+      </g>
+
+      <g fill="#eef6fa" opacity="0.34">
+        <circle cx="404" cy="256" r="5"/>
+        <circle cx="424" cy="268" r="3.5"/>
+        <circle cx="386" cy="274" r="3"/>
+        <circle cx="300" cy="214" r="4"/>
+        <circle cx="322" cy="228" r="3"/>
+        <circle cx="1480" cy="418" r="4"/>
+        <circle cx="1498" cy="432" r="3"/>
+      </g>
+    </g>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; -48 34; 0 0" dur="36s" repeatCount="indefinite"/>
+    <g fill="#cdeeff">
+      <circle cx="246" cy="418" r="3.2" opacity="0.5"/>
+      <circle cx="512" cy="286" r="2.4" opacity="0.42"/>
+      <circle cx="742" cy="512" r="2.8" opacity="0.46"/>
+      <circle cx="968" cy="352" r="2" opacity="0.36"/>
+      <circle cx="1184" cy="620" r="3.4" opacity="0.5"/>
+      <circle cx="1402" cy="248" r="2.2" opacity="0.4"/>
+      <circle cx="1628" cy="486" r="3" opacity="0.46"/>
+      <circle cx="1856" cy="330" r="2.6" opacity="0.44"/>
+      <circle cx="2074" cy="592" r="3.6" opacity="0.5"/>
+      <circle cx="2296" cy="270" r="2.2" opacity="0.38"/>
+      <circle cx="2512" cy="470" r="3" opacity="0.46"/>
+      <circle cx="2734" cy="336" r="2.4" opacity="0.4"/>
+      <circle cx="2952" cy="608" r="3.2" opacity="0.48"/>
+      <circle cx="3168" cy="288" r="2.2" opacity="0.36"/>
+      <circle cx="3392" cy="452" r="3" opacity="0.44"/>
+      <circle cx="3608" cy="336" r="2.4" opacity="0.38"/>
+      <circle cx="352" cy="742" r="2.6" opacity="0.4"/>
+      <circle cx="890" cy="806" r="2" opacity="0.32"/>
+      <circle cx="1420" cy="760" r="2.4" opacity="0.36"/>
+      <circle cx="1980" cy="836" r="2.8" opacity="0.4"/>
+      <circle cx="2560" cy="780" r="2.2" opacity="0.34"/>
+      <circle cx="3120" cy="824" r="2.6" opacity="0.38"/>
+      <circle cx="680" cy="1052" r="2.4" opacity="0.32"/>
+      <circle cx="1300" cy="1128" r="2" opacity="0.28"/>
+      <circle cx="2380" cy="1084" r="2.6" opacity="0.3"/>
+      <circle cx="3020" cy="1160" r="2.2" opacity="0.28"/>
+      <circle cx="1720" cy="1880" r="2.8" opacity="0.26"/>
+      <circle cx="2680" cy="1940" r="2.4" opacity="0.24"/>
+    </g>
+  </g>
+
+  <g filter="url(#bokeh)" fill="#a9dcf2">
+    <circle cx="286" cy="1812" r="46" opacity="0.1"/>
+    <circle cx="864" cy="1966" r="32" opacity="0.08"/>
+    <circle cx="1580" cy="2044" r="58" opacity="0.09"/>
+    <circle cx="2440" cy="1978" r="40" opacity="0.08"/>
+    <circle cx="3208" cy="1886" r="52" opacity="0.1"/>
+    <circle cx="3660" cy="2032" r="34" opacity="0.07"/>
+  </g>
+
+  <g filter="url(#bokeh)" fill="#d9f2ff">
+    <circle cx="640" cy="96" r="70" opacity="0.14"/>
+    <circle cx="1880" cy="42" r="56" opacity="0.12"/>
+    <circle cx="3040" cy="84" r="64" opacity="0.13"/>
+  </g>
+
+  <rect width="3840" height="2160" fill="url(#vignette)"/>
+</svg>
