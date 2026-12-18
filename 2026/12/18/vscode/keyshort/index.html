@@ -1,0 +1,1167 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>VS Code 默认键盘快捷键参考 | Tech Blogs</title><meta name="author" content="Shawn Young"><meta name="copyright" content="Shawn Young"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="来源：VS Code 官方文档 - 默认键盘快捷键参考 说明：以下按键均基于标准美式键盘布局（Windows &#x2F; Linux）显示。macOS 通常将 Ctrl 映射为 Cmd(⌘)、Alt 映射为 Option(⌥)。 查看完整列表：命令面板 → 首选项: 打开默认键盘快捷方式 (JSON)；或在键盘快捷方式编辑器「更多操作 (…)」中选 显示系统按键绑定。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VS Code 默认键盘快捷键参考">
+<meta property="og:url" content="https://www.shawnyoung.top/2026/12/18/vscode/keyshort/index.html">
+<meta property="og:site_name" content="Tech Blogs">
+<meta property="og:description" content="来源：VS Code 官方文档 - 默认键盘快捷键参考 说明：以下按键均基于标准美式键盘布局（Windows &#x2F; Linux）显示。macOS 通常将 Ctrl 映射为 Cmd(⌘)、Alt 映射为 Option(⌥)。 查看完整列表：命令面板 → 首选项: 打开默认键盘快捷方式 (JSON)；或在键盘快捷方式编辑器「更多操作 (…)」中选 显示系统按键绑定。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.shawnyoung.top/img/avatar.png">
+<meta property="article:published_time" content="2026-12-17T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-18T04:44:01.863Z">
+<meta property="article:author" content="Shawn Young">
+<meta property="article:tag" content="vscode">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.shawnyoung.top/img/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "VS Code 默认键盘快捷键参考",
+  "url": "https://www.shawnyoung.top/2026/12/18/vscode/keyshort/",
+  "image": "https://www.shawnyoung.top/img/avatar.png",
+  "datePublished": "2026-12-17T16:00:00.000Z",
+  "dateModified": "2026-12-18T04:44:01.863Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shawn Young",
+      "url": "https://www.shawnyoung.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/Blog-64x64.ico"><link rel="canonical" href="https://www.shawnyoung.top/2026/12/18/vscode/keyshort/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'VS Code 默认键盘快捷键参考',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">5</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tag"></i><span> 标签</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Tech Blogs</span></a><a class="nav-page-title" href="/"><span class="site-name">VS Code 默认键盘快捷键参考</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tag"></i><span> 标签</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">VS Code 默认键盘快捷键参考</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-17T16:00:00.000Z" title="发表于 2026-12-18 00:00:00">2026-12-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-18T04:44:01.863Z" title="更新于 2026-12-18 12:44:01">2026-12-18</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><blockquote>
+<p>来源：<a target="_blank" rel="noopener" href="https://vscode.js.cn/docs/reference/default-keybindings">VS Code 官方文档 - 默认键盘快捷键参考</a></p>
+<p>说明：以下按键均基于<strong>标准美式键盘布局</strong>（Windows &#x2F; Linux）显示。macOS 通常将 <code>Ctrl</code> 映射为 <code>Cmd(⌘)</code>、<code>Alt</code> 映射为 <code>Option(⌥)</code>。</p>
+<p>查看完整列表：命令面板 → <strong>首选项: 打开默认键盘快捷方式 (JSON)</strong>；或在键盘快捷方式编辑器「更多操作 (…)」中选 <strong>显示系统按键绑定</strong>。</p>
+</blockquote>
+<span id="more"></span>
+
+<hr>
+<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><ul>
+<li><a href="#%E5%9F%BA%E7%A1%80%E7%BC%96%E8%BE%91">基础编辑</a></li>
+<li><a href="#%E4%B8%B0%E5%AF%8C%E8%AF%AD%E8%A8%80%E7%BC%96%E8%BE%91">丰富语言编辑</a></li>
+<li><a href="#%E5%AF%BC%E8%88%AA">导航</a></li>
+<li><a href="#%E7%BC%96%E8%BE%91%E5%99%A8%E7%AA%97%E5%8F%A3%E7%AE%A1%E7%90%86">编辑器&#x2F;窗口管理</a></li>
+<li><a href="#%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86">文件管理</a></li>
+<li><a href="#%E6%98%BE%E7%A4%BA">显示</a></li>
+<li><a href="#%E6%90%9C%E7%B4%A2">搜索</a></li>
+<li><a href="#%E6%90%9C%E7%B4%A2%E7%BC%96%E8%BE%91%E5%99%A8">搜索编辑器</a></li>
+<li><a href="#%E9%A6%96%E9%80%89%E9%A1%B9">首选项</a></li>
+<li><a href="#chatai-%E8%81%8A%E5%A4%A9">Chat（AI 聊天）</a></li>
+<li><a href="#%E8%B0%83%E8%AF%95">调试</a></li>
+<li><a href="#%E4%BB%BB%E5%8A%A1">任务</a></li>
+</ul>
+<hr>
+<h2 id="基础编辑"><a href="#基础编辑" class="headerlink" title="基础编辑"></a>基础编辑</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>剪切行（空选定内容）</td>
+<td>Ctrl+X</td>
+<td>editor.action.clipboardCutAction</td>
+</tr>
+<tr>
+<td>复制行（空选定内容）</td>
+<td>Ctrl+C</td>
+<td>editor.action.clipboardCopyAction</td>
+</tr>
+<tr>
+<td>粘贴</td>
+<td>Ctrl+V</td>
+<td>editor.action.clipboardPasteAction</td>
+</tr>
+<tr>
+<td>删除行</td>
+<td>Ctrl+Shift+K</td>
+<td>editor.action.deleteLines</td>
+</tr>
+<tr>
+<td>在下方插入行</td>
+<td>Ctrl+Enter</td>
+<td>editor.action.insertLineAfter</td>
+</tr>
+<tr>
+<td>在上方插入行</td>
+<td>Ctrl+Shift+Enter</td>
+<td>editor.action.insertLineBefore</td>
+</tr>
+<tr>
+<td>向下移动行</td>
+<td>Alt+↓</td>
+<td>editor.action.moveLinesDownAction</td>
+</tr>
+<tr>
+<td>向上移动行</td>
+<td>Alt+↑</td>
+<td>editor.action.moveLinesUpAction</td>
+</tr>
+<tr>
+<td>向下复制行</td>
+<td>Shift+Alt+↓</td>
+<td>editor.action.copyLinesDownAction</td>
+</tr>
+<tr>
+<td>向上复制行</td>
+<td>Shift+Alt+↑</td>
+<td>editor.action.copyLinesUpAction</td>
+</tr>
+<tr>
+<td>撤销</td>
+<td>Ctrl+Z</td>
+<td>undo</td>
+</tr>
+<tr>
+<td>恢复</td>
+<td>Ctrl+Y</td>
+<td>redo</td>
+</tr>
+<tr>
+<td>将选择添加到下一个查找匹配项</td>
+<td>Ctrl+D</td>
+<td>editor.action.addSelectionToNextFindMatch</td>
+</tr>
+<tr>
+<td>将上一个选择移至下一个查找匹配项</td>
+<td>Ctrl+K Ctrl+D</td>
+<td>editor.action.moveSelectionToNextFindMatch</td>
+</tr>
+<tr>
+<td>撤销上一个光标操作</td>
+<td>Ctrl+U</td>
+<td>cursorUndo</td>
+</tr>
+<tr>
+<td>在所选各行的末尾插入光标</td>
+<td>Shift+Alt+I</td>
+<td>editor.action.insertCursorAtEndOfEachLineSelected</td>
+</tr>
+<tr>
+<td>选择当前选定内容的所有匹配项</td>
+<td>Ctrl+Shift+L</td>
+<td>editor.action.selectHighlights</td>
+</tr>
+<tr>
+<td>选择所有出现的当前词</td>
+<td>Ctrl+F2</td>
+<td>editor.action.changeAll</td>
+</tr>
+<tr>
+<td>选择当前行</td>
+<td>Ctrl+L</td>
+<td>expandLineSelection</td>
+</tr>
+<tr>
+<td>在下方插入光标</td>
+<td>Ctrl+Alt+↓</td>
+<td>editor.action.insertCursorBelow</td>
+</tr>
+<tr>
+<td>在上方插入光标</td>
+<td>Ctrl+Alt+↑</td>
+<td>editor.action.insertCursorAbove</td>
+</tr>
+<tr>
+<td>跳转到匹配的括号</td>
+<td>Ctrl+Shift+\</td>
+<td>editor.action.jumpToBracket</td>
+</tr>
+<tr>
+<td>缩进行</td>
+<td>Ctrl+]</td>
+<td>editor.action.indentLines</td>
+</tr>
+<tr>
+<td>向左缩进行</td>
+<td>Ctrl+[</td>
+<td>editor.action.outdentLines</td>
+</tr>
+<tr>
+<td>转到行首</td>
+<td>Home</td>
+<td>cursorHome</td>
+</tr>
+<tr>
+<td>转到行尾</td>
+<td>End</td>
+<td>cursorEnd</td>
+</tr>
+<tr>
+<td>转到文件结尾</td>
+<td>Ctrl+End</td>
+<td>cursorBottom</td>
+</tr>
+<tr>
+<td>转到文件开头</td>
+<td>Ctrl+Home</td>
+<td>cursorTop</td>
+</tr>
+<tr>
+<td>向下滚动行</td>
+<td>Ctrl+↓</td>
+<td>scrollLineDown</td>
+</tr>
+<tr>
+<td>向上滚动行</td>
+<td>Ctrl+↑</td>
+<td>scrollLineUp</td>
+</tr>
+<tr>
+<td>向下滚动一页</td>
+<td>Alt+PageDown</td>
+<td>scrollPageDown</td>
+</tr>
+<tr>
+<td>向上滚动一页</td>
+<td>Alt+PageUp</td>
+<td>scrollPageUp</td>
+</tr>
+<tr>
+<td>折叠区域</td>
+<td>Ctrl+Shift+[</td>
+<td>editor.fold</td>
+</tr>
+<tr>
+<td>展开区域</td>
+<td>Ctrl+Shift+]</td>
+<td>editor.unfold</td>
+</tr>
+<tr>
+<td>切换折叠区域</td>
+<td>Ctrl+K Ctrl+L</td>
+<td>editor.toggleFold</td>
+</tr>
+<tr>
+<td>折叠所有子区域</td>
+<td>Ctrl+K Ctrl+[</td>
+<td>editor.foldRecursively</td>
+</tr>
+<tr>
+<td>展开所有子区域</td>
+<td>Ctrl+K Ctrl+]</td>
+<td>editor.unfoldRecursively</td>
+</tr>
+<tr>
+<td>折叠所有区域</td>
+<td>Ctrl+K Ctrl+0</td>
+<td>editor.foldAll</td>
+</tr>
+<tr>
+<td>展开所有区域</td>
+<td>Ctrl+K Ctrl+J</td>
+<td>editor.unfoldAll</td>
+</tr>
+<tr>
+<td>添加行注释</td>
+<td>Ctrl+K Ctrl+C</td>
+<td>editor.action.addCommentLine</td>
+</tr>
+<tr>
+<td>删除行注释</td>
+<td>Ctrl+K Ctrl+U</td>
+<td>editor.action.removeCommentLine</td>
+</tr>
+<tr>
+<td>切换行注释</td>
+<td>Ctrl+&#x2F;</td>
+<td>editor.action.commentLine</td>
+</tr>
+<tr>
+<td>切换块注释</td>
+<td>Shift+Alt+A</td>
+<td>editor.action.blockComment</td>
+</tr>
+<tr>
+<td>查找</td>
+<td>Ctrl+F</td>
+<td>actions.find</td>
+</tr>
+<tr>
+<td>替换</td>
+<td>Ctrl+H</td>
+<td>editor.action.startFindReplaceAction</td>
+</tr>
+<tr>
+<td>查找下一个</td>
+<td>Enter</td>
+<td>editor.action.nextMatchFindAction</td>
+</tr>
+<tr>
+<td>查找上一个</td>
+<td>Shift+Enter</td>
+<td>editor.action.previousMatchFindAction</td>
+</tr>
+<tr>
+<td>选择所有出现的查找匹配项</td>
+<td>Alt+Enter</td>
+<td>editor.action.selectAllMatches</td>
+</tr>
+<tr>
+<td>切换查找区分大小写</td>
+<td>Alt+C</td>
+<td>toggleFindCaseSensitive</td>
+</tr>
+<tr>
+<td>切换查找正则表达式</td>
+<td>Alt+R</td>
+<td>toggleFindRegex</td>
+</tr>
+<tr>
+<td>切换查找全字匹配</td>
+<td>Alt+W</td>
+<td>toggleFindWholeWord</td>
+</tr>
+<tr>
+<td>切换使用 Tab 键设置焦点</td>
+<td>Ctrl+M</td>
+<td>editor.action.toggleTabFocusMode</td>
+</tr>
+<tr>
+<td>切换自动换行</td>
+<td>Alt+Z</td>
+<td>editor.action.toggleWordWrap</td>
+</tr>
+</tbody></table>
+<h2 id="丰富语言编辑"><a href="#丰富语言编辑" class="headerlink" title="丰富语言编辑"></a>丰富语言编辑</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>触发建议</td>
+<td>Ctrl+Space</td>
+<td>editor.action.triggerSuggest</td>
+</tr>
+<tr>
+<td>触发参数提示</td>
+<td>Ctrl+Shift+Space</td>
+<td>editor.action.triggerParameterHints</td>
+</tr>
+<tr>
+<td>格式化文档</td>
+<td>Shift+Alt+F</td>
+<td>editor.action.formatDocument</td>
+</tr>
+<tr>
+<td>格式化选定内容</td>
+<td>Ctrl+K Ctrl+F</td>
+<td>editor.action.formatSelection</td>
+</tr>
+<tr>
+<td>转到定义</td>
+<td>F12</td>
+<td>editor.action.revealDefinition</td>
+</tr>
+<tr>
+<td>显示悬停信息</td>
+<td>Ctrl+K Ctrl+I</td>
+<td>editor.action.showHover</td>
+</tr>
+<tr>
+<td>查看定义</td>
+<td>Alt+F12</td>
+<td>editor.action.peekDefinition</td>
+</tr>
+<tr>
+<td>在侧边打开定义</td>
+<td>Ctrl+K F12</td>
+<td>editor.action.revealDefinitionAside</td>
+</tr>
+<tr>
+<td>快速修复</td>
+<td>Ctrl+.</td>
+<td>editor.action.quickFix</td>
+</tr>
+<tr>
+<td>转到引用</td>
+<td>Shift+F12</td>
+<td>editor.action.goToReferences</td>
+</tr>
+<tr>
+<td>重命名符号</td>
+<td>F2</td>
+<td>editor.action.rename</td>
+</tr>
+<tr>
+<td>替换为下一个值</td>
+<td>Ctrl+Shift+.</td>
+<td>editor.action.inPlaceReplace.down</td>
+</tr>
+<tr>
+<td>替换为上一个值</td>
+<td>Ctrl+Shift+,</td>
+<td>editor.action.inPlaceReplace.up</td>
+</tr>
+<tr>
+<td>展开 AST 选择</td>
+<td>Shift+Alt+→</td>
+<td>editor.action.smartSelect.expand</td>
+</tr>
+<tr>
+<td>缩小 AST 选择</td>
+<td>Shift+Alt+←</td>
+<td>editor.action.smartSelect.shrink</td>
+</tr>
+<tr>
+<td>裁剪尾随空格</td>
+<td>Ctrl+K Ctrl+X</td>
+<td>editor.action.trimTrailingWhitespace</td>
+</tr>
+<tr>
+<td>更改语言模式</td>
+<td>Ctrl+K M</td>
+<td>workbench.action.editor.changeLanguageMode</td>
+</tr>
+</tbody></table>
+<h2 id="导航"><a href="#导航" class="headerlink" title="导航"></a>导航</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显示所有符号</td>
+<td>Ctrl+T</td>
+<td>workbench.action.showAllSymbols</td>
+</tr>
+<tr>
+<td>转到行…</td>
+<td>Ctrl+G</td>
+<td>workbench.action.gotoLine</td>
+</tr>
+<tr>
+<td>转到文件…（快速打开）</td>
+<td>Ctrl+P</td>
+<td>workbench.action.quickOpen</td>
+</tr>
+<tr>
+<td>转到符号…</td>
+<td>Ctrl+Shift+O</td>
+<td>workbench.action.gotoSymbol</td>
+</tr>
+<tr>
+<td>显示问题</td>
+<td>Ctrl+Shift+M</td>
+<td>workbench.actions.view.problems</td>
+</tr>
+<tr>
+<td>转到下一个错误或警告</td>
+<td>F8</td>
+<td>editor.action.marker.nextInFiles</td>
+</tr>
+<tr>
+<td>转到上一个错误或警告</td>
+<td>Shift+F8</td>
+<td>editor.action.marker.prevInFiles</td>
+</tr>
+<tr>
+<td>显示所有命令</td>
+<td>Ctrl+Shift+P 或 F1</td>
+<td>workbench.action.showCommands</td>
+</tr>
+<tr>
+<td>浏览编辑器组历史记录</td>
+<td>Ctrl+Tab</td>
+<td>workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup</td>
+</tr>
+<tr>
+<td>后退</td>
+<td>Alt+←</td>
+<td>workbench.action.navigateBack</td>
+</tr>
+<tr>
+<td>在快速输入中后退</td>
+<td>Alt+←</td>
+<td>workbench.action.quickInputBack</td>
+</tr>
+<tr>
+<td>前进</td>
+<td>Alt+→</td>
+<td>workbench.action.navigateForward</td>
+</tr>
+<tr>
+<td>聚焦面包屑导航</td>
+<td>Ctrl+Shift+;</td>
+<td>breadcrumbs.focus</td>
+</tr>
+<tr>
+<td>聚焦并选择面包屑导航</td>
+<td>Ctrl+Shift+.</td>
+<td>breadcrumbs.focusAndSelect</td>
+</tr>
+</tbody></table>
+<h2 id="编辑器-窗口管理"><a href="#编辑器-窗口管理" class="headerlink" title="编辑器&#x2F;窗口管理"></a>编辑器&#x2F;窗口管理</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新建窗口</td>
+<td>Ctrl+Shift+N</td>
+<td>workbench.action.newWindow</td>
+</tr>
+<tr>
+<td>关闭窗口</td>
+<td>Alt+F4</td>
+<td>workbench.action.closeWindow</td>
+</tr>
+<tr>
+<td>关闭编辑器</td>
+<td>Ctrl+F4</td>
+<td>workbench.action.closeActiveEditor</td>
+</tr>
+<tr>
+<td>关闭文件夹</td>
+<td>Ctrl+K F</td>
+<td>workbench.action.closeFolder</td>
+</tr>
+<tr>
+<td>拆分编辑器</td>
+<td>Ctrl+\</td>
+<td>workbench.action.splitEditor</td>
+</tr>
+<tr>
+<td>聚焦到第一编辑器组</td>
+<td>Ctrl+1</td>
+<td>workbench.action.focusFirstEditorGroup</td>
+</tr>
+<tr>
+<td>聚焦到第二编辑器组</td>
+<td>Ctrl+2</td>
+<td>workbench.action.focusSecondEditorGroup</td>
+</tr>
+<tr>
+<td>聚焦到第三编辑器组</td>
+<td>Ctrl+3</td>
+<td>workbench.action.focusThirdEditorGroup</td>
+</tr>
+<tr>
+<td>聚焦到左侧编辑器组</td>
+<td>Ctrl+K Ctrl+←</td>
+<td>workbench.action.focusLeftGroup</td>
+</tr>
+<tr>
+<td>聚焦到右侧编辑器组</td>
+<td>Ctrl+K Ctrl+→</td>
+<td>workbench.action.focusRightGroup</td>
+</tr>
+<tr>
+<td>向左移动编辑器</td>
+<td>Ctrl+Shift+PageUp</td>
+<td>workbench.action.moveEditorLeftInGroup</td>
+</tr>
+<tr>
+<td>向右移动编辑器</td>
+<td>Ctrl+Shift+PageDown</td>
+<td>workbench.action.moveEditorRightInGroup</td>
+</tr>
+<tr>
+<td>向左移动活动编辑器组</td>
+<td>Ctrl+K ←</td>
+<td>workbench.action.moveActiveEditorGroupLeft</td>
+</tr>
+<tr>
+<td>向右移动活动编辑器组</td>
+<td>Ctrl+K →</td>
+<td>workbench.action.moveActiveEditorGroupRight</td>
+</tr>
+<tr>
+<td>将编辑器移至下一组</td>
+<td>Ctrl+Alt+→</td>
+<td>workbench.action.moveEditorToNextGroup</td>
+</tr>
+<tr>
+<td>将编辑器移至上一组</td>
+<td>Ctrl+Alt+←</td>
+<td>workbench.action.moveEditorToPreviousGroup</td>
+</tr>
+</tbody></table>
+<h2 id="文件管理"><a href="#文件管理" class="headerlink" title="文件管理"></a>文件管理</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新建文件</td>
+<td>Ctrl+N</td>
+<td>workbench.action.files.newUntitledFile</td>
+</tr>
+<tr>
+<td>打开文件…</td>
+<td>Ctrl+O</td>
+<td>workbench.action.files.openFile</td>
+</tr>
+<tr>
+<td>保存</td>
+<td>Ctrl+S</td>
+<td>workbench.action.files.save</td>
+</tr>
+<tr>
+<td>全部保存</td>
+<td>Ctrl+K S</td>
+<td>saveAll</td>
+</tr>
+<tr>
+<td>另存为…</td>
+<td>Ctrl+Shift+S</td>
+<td>workbench.action.files.saveAs</td>
+</tr>
+<tr>
+<td>关闭</td>
+<td>Ctrl+F4</td>
+<td>workbench.action.closeActiveEditor</td>
+</tr>
+<tr>
+<td>关闭组</td>
+<td>Ctrl+K W</td>
+<td>workbench.action.closeEditorsInGroup</td>
+</tr>
+<tr>
+<td>全部关闭</td>
+<td>Ctrl+K Ctrl+W</td>
+<td>workbench.action.closeAllEditors</td>
+</tr>
+<tr>
+<td>重新打开已关闭的编辑器</td>
+<td>Ctrl+Shift+T</td>
+<td>workbench.action.reopenClosedEditor</td>
+</tr>
+<tr>
+<td>保持打开</td>
+<td>Ctrl+K Enter</td>
+<td>workbench.action.keepEditor</td>
+</tr>
+<tr>
+<td>复制活动文件的路径</td>
+<td>Ctrl+K P</td>
+<td>workbench.action.files.copyPathOfActiveFile</td>
+</tr>
+<tr>
+<td>在 Windows 中显示活动文件</td>
+<td>Ctrl+K R</td>
+<td>workbench.action.files.revealActiveFileInWindows</td>
+</tr>
+</tbody></table>
+<h2 id="显示"><a href="#显示" class="headerlink" title="显示"></a>显示</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>切换全屏</td>
+<td>F11</td>
+<td>workbench.action.toggleFullScreen</td>
+</tr>
+<tr>
+<td>切换 Zen 模式</td>
+<td>Ctrl+K Z</td>
+<td>workbench.action.toggleZenMode</td>
+</tr>
+<tr>
+<td>退出 Zen 模式</td>
+<td>Escape Escape</td>
+<td>workbench.action.exitZenMode</td>
+</tr>
+<tr>
+<td>放大</td>
+<td>Ctrl+&#x3D;</td>
+<td>workbench.action.zoomIn</td>
+</tr>
+<tr>
+<td>缩小</td>
+<td>Ctrl+-</td>
+<td>workbench.action.zoomOut</td>
+</tr>
+<tr>
+<td>重置缩放</td>
+<td>Ctrl+Numpad0</td>
+<td>workbench.action.zoomReset</td>
+</tr>
+<tr>
+<td>切换侧边栏可见性</td>
+<td>Ctrl+B</td>
+<td>workbench.action.toggleSidebarVisibility</td>
+</tr>
+<tr>
+<td>显示资源管理器 &#x2F; 切换焦点</td>
+<td>Ctrl+Shift+E</td>
+<td>workbench.view.explorer</td>
+</tr>
+<tr>
+<td>显示搜索</td>
+<td>Ctrl+Shift+F</td>
+<td>workbench.view.search</td>
+</tr>
+<tr>
+<td>显示源代码管理</td>
+<td>Ctrl+Shift+G</td>
+<td>workbench.view.scm</td>
+</tr>
+<tr>
+<td>显示运行</td>
+<td>Ctrl+Shift+D</td>
+<td>workbench.view.debug</td>
+</tr>
+<tr>
+<td>显示扩展</td>
+<td>Ctrl+Shift+X</td>
+<td>workbench.view.extensions</td>
+</tr>
+<tr>
+<td>显示输出</td>
+<td>Ctrl+Shift+U</td>
+<td>workbench.action.output.toggleOutput</td>
+</tr>
+<tr>
+<td>快速打开视图</td>
+<td>Ctrl+Q</td>
+<td>workbench.action.quickOpenView</td>
+</tr>
+<tr>
+<td>打开新命令提示符</td>
+<td>Ctrl+Shift+C</td>
+<td>workbench.action.terminal.openNativeConsole</td>
+</tr>
+<tr>
+<td>切换 Markdown 预览</td>
+<td>Ctrl+Shift+V</td>
+<td>markdown.togglePreview</td>
+</tr>
+<tr>
+<td>在侧边打开预览</td>
+<td>Ctrl+K V</td>
+<td>markdown.showPreviewToSide</td>
+</tr>
+<tr>
+<td>切换集成终端</td>
+<td>Ctrl+&#96;</td>
+<td>workbench.action.terminal.toggleTerminal</td>
+</tr>
+</tbody></table>
+<h2 id="搜索"><a href="#搜索" class="headerlink" title="搜索"></a>搜索</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显示搜索</td>
+<td>Ctrl+Shift+F</td>
+<td>workbench.view.search</td>
+</tr>
+<tr>
+<td>在文件中替换</td>
+<td>Ctrl+Shift+H</td>
+<td>workbench.action.replaceInFiles</td>
+</tr>
+<tr>
+<td>切换区分大小写</td>
+<td>Alt+C</td>
+<td>toggleSearchCaseSensitive</td>
+</tr>
+<tr>
+<td>切换全字匹配</td>
+<td>Alt+W</td>
+<td>toggleSearchWholeWord</td>
+</tr>
+<tr>
+<td>切换使用正则表达式</td>
+<td>Alt+R</td>
+<td>toggleSearchRegex</td>
+</tr>
+<tr>
+<td>切换搜索详细信息</td>
+<td>Ctrl+Shift+J</td>
+<td>workbench.action.search.toggleQueryDetails</td>
+</tr>
+<tr>
+<td>聚焦下一个搜索结果</td>
+<td>F4</td>
+<td>search.action.focusNextSearchResult</td>
+</tr>
+<tr>
+<td>聚焦上一个搜索结果</td>
+<td>Shift+F4</td>
+<td>search.action.focusPreviousSearchResult</td>
+</tr>
+<tr>
+<td>显示下一个搜索词</td>
+<td>↓</td>
+<td>history.showNext</td>
+</tr>
+<tr>
+<td>显示上一个搜索词</td>
+<td>↑</td>
+<td>history.showPrevious</td>
+</tr>
+</tbody></table>
+<h2 id="搜索编辑器"><a href="#搜索编辑器" class="headerlink" title="搜索编辑器"></a>搜索编辑器</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在编辑器中打开结果</td>
+<td>Alt+Enter</td>
+<td>search.action.openInEditor</td>
+</tr>
+<tr>
+<td>聚焦搜索编辑器输入框</td>
+<td>Escape</td>
+<td>search.action.focusQueryEditorWidget</td>
+</tr>
+<tr>
+<td>重新搜索</td>
+<td>Ctrl+Shift+R</td>
+<td>rerunSearchEditorSearch</td>
+</tr>
+<tr>
+<td>删除文件结果</td>
+<td>Ctrl+Shift+Backspace</td>
+<td>search.searchEditor.action.deleteFileResults</td>
+</tr>
+</tbody></table>
+<h2 id="首选项"><a href="#首选项" class="headerlink" title="首选项"></a>首选项</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打开设置</td>
+<td>Ctrl+,</td>
+<td>workbench.action.openSettings</td>
+</tr>
+<tr>
+<td>打开键盘快捷方式</td>
+<td>Ctrl+K Ctrl+S</td>
+<td>workbench.action.openGlobalKeybindings</td>
+</tr>
+<tr>
+<td>选择颜色主题</td>
+<td>Ctrl+K Ctrl+T</td>
+<td>workbench.action.selectTheme</td>
+</tr>
+</tbody></table>
+<h2 id="Chat（AI-聊天）"><a href="#Chat（AI-聊天）" class="headerlink" title="Chat（AI 聊天）"></a>Chat（AI 聊天）</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打开聊天视图</td>
+<td>Ctrl+Alt+I</td>
+<td>workbench.action.chat.open</td>
+</tr>
+<tr>
+<td>在智能体模式下打开聊天</td>
+<td>Ctrl+Shift+I</td>
+<td>workbench.action.chat.openagent</td>
+</tr>
+<tr>
+<td>打开编辑器内联聊天</td>
+<td>Ctrl+I</td>
+<td>inlineChat.start</td>
+</tr>
+<tr>
+<td>打开终端内联聊天</td>
+<td>Ctrl+I</td>
+<td>workbench.action.terminal.chat.start</td>
+</tr>
+<tr>
+<td>打开快速聊天</td>
+<td>Ctrl+Shift+Alt+L</td>
+<td>workbench.action.quickchat.toggle</td>
+</tr>
+<tr>
+<td>打开智能体选择器</td>
+<td>Ctrl+.</td>
+<td>workbench.action.chat.openModePicker</td>
+</tr>
+<tr>
+<td>打开语言模型选择器</td>
+<td>Ctrl+Alt+.</td>
+<td>workbench.action.chat.openModelPicker</td>
+</tr>
+<tr>
+<td>新建聊天会话</td>
+<td>Ctrl+N</td>
+<td>workbench.action.chat.newChat</td>
+</tr>
+<tr>
+<td>接受内联建议</td>
+<td>Tab</td>
+<td>editor.action.inlineSuggest.commit</td>
+</tr>
+</tbody></table>
+<h2 id="调试"><a href="#调试" class="headerlink" title="调试"></a>调试</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>切换断点</td>
+<td>F9</td>
+<td>editor.debug.action.toggleBreakpoint</td>
+</tr>
+<tr>
+<td>启动</td>
+<td>F5</td>
+<td>workbench.action.debug.start</td>
+</tr>
+<tr>
+<td>继续</td>
+<td>F5</td>
+<td>workbench.action.debug.continue</td>
+</tr>
+<tr>
+<td>启动（不调试）</td>
+<td>Ctrl+F5</td>
+<td>workbench.action.debug.run</td>
+</tr>
+<tr>
+<td>暂停</td>
+<td>F6</td>
+<td>workbench.action.debug.pause</td>
+</tr>
+<tr>
+<td>单步跳入</td>
+<td>F11</td>
+<td>editor.debug.action.stepInto → workbench.action.debug.stepInto</td>
+</tr>
+</tbody></table>
+<h2 id="任务"><a href="#任务" class="headerlink" title="任务"></a>任务</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>运行生成任务</td>
+<td>Ctrl+Shift+B</td>
+<td>workbench.action.tasks.build</td>
+</tr>
+</tbody></table>
+<hr>
+<blockquote>
+<p>💡 <strong>提示</strong>：以上为 Windows&#x2F;Linux 默认键位。macOS 对应关系一般为：<code>Ctrl</code>→<code>Cmd(⌘)</code>、<code>Alt</code>→<code>Option(⌥)</code>，部分功能键（F5&#x2F;F11 等）可能需配合 <code>Fn</code>。可在「键盘快捷方式编辑器」中搜索命令 ID 自定义绑定。</p>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.shawnyoung.top">Shawn Young</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.shawnyoung.top/2026/12/18/vscode/keyshort/">https://www.shawnyoung.top/2026/12/18/vscode/keyshort/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.shawnyoung.top" target="_blank">Tech Blogs</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/vscode/">vscode</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/18/blog/HexoButterfly/" title="Hexo Theme Butterfly — npm 安装指南"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Hexo Theme Butterfly — npm 安装指南</div></div><div class="info-2"><div class="info-item-1"> 来源：Butterfly 文档(一) 快速开始 Butterfly（hexo-theme-butterfly）是基于 hexo-theme-melody 开发的 Hexo 主题。     安装方式总览   方式 适用场景 主题文件位置 升级方式    Git（稳定版，建议） 追求稳定 themes/butterfly 主题目录执行 git pull   Git（测试版 &#x2F; dev） 想用最新功能（可能有 Bug） themes/butterfly 主题目录执行 git pull   npm 习惯 npm 管理依赖 node_modules Hexo 根目录执行 npm update    npm 安装（本文重点） ⚠️ 注意事项：  此方法只支持 Hexo 5.0.0 以上版本。 通过 npm 安装不会在 themes 里生成主题文件夹，而是在 node_modules 里生成。   安装命令在你的 Hexo 根目录执行： 1npm install hexo-theme-butterfly  启用主题修改 Hexo 根目录下的 _config.yml，把主题改为 bu...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="waline-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Shawn Young</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">5</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/stephenshawn"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/stephenshawn" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:stephenshawn@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">技术博客</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%AE%E5%BD%95"><span class="toc-number">1.</span> <span class="toc-text">目录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9F%BA%E7%A1%80%E7%BC%96%E8%BE%91"><span class="toc-number">2.</span> <span class="toc-text">基础编辑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%B0%E5%AF%8C%E8%AF%AD%E8%A8%80%E7%BC%96%E8%BE%91"><span class="toc-number">3.</span> <span class="toc-text">丰富语言编辑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%BC%E8%88%AA"><span class="toc-number">4.</span> <span class="toc-text">导航</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%96%E8%BE%91%E5%99%A8-%E7%AA%97%E5%8F%A3%E7%AE%A1%E7%90%86"><span class="toc-number">5.</span> <span class="toc-text">编辑器&#x2F;窗口管理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86"><span class="toc-number">6.</span> <span class="toc-text">文件管理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%98%BE%E7%A4%BA"><span class="toc-number">7.</span> <span class="toc-text">显示</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2"><span class="toc-number">8.</span> <span class="toc-text">搜索</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E7%BC%96%E8%BE%91%E5%99%A8"><span class="toc-number">9.</span> <span class="toc-text">搜索编辑器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A6%96%E9%80%89%E9%A1%B9"><span class="toc-number">10.</span> <span class="toc-text">首选项</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Chat%EF%BC%88AI-%E8%81%8A%E5%A4%A9%EF%BC%89"><span class="toc-number">11.</span> <span class="toc-text">Chat（AI 聊天）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%83%E8%AF%95"><span class="toc-number">12.</span> <span class="toc-text">调试</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%BB%E5%8A%A1"><span class="toc-number">13.</span> <span class="toc-text">任务</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/18/blog/HexoButterfly/" title="Hexo Theme Butterfly — npm 安装指南">Hexo Theme Butterfly — npm 安装指南</a><time datetime="2026-12-17T16:00:00.000Z" title="发表于 2026-12-18 00:00:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/18/vscode/keyshort/" title="VS Code 默认键盘快捷键参考">VS Code 默认键盘快捷键参考</a><time datetime="2026-12-17T16:00:00.000Z" title="发表于 2026-12-18 00:00:00">2026-12-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/10/03/scoop/scoop/" title="windows安装scoop">windows安装scoop</a><time datetime="2025-10-02T16:00:00.000Z" title="发表于 2025-10-03 00:00:00">2025-10-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/09/30/automate/SearchSkills/" title="高级搜索技巧">高级搜索技巧</a><time datetime="2025-09-29T16:00:00.000Z" title="发表于 2025-09-30 00:00:00">2025-09-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/05/14/git/GitUser/" title="git配置用户名和密码">git配置用户名和密码</a><time datetime="2025-05-14T02:14:00.000Z" title="发表于 2025-05-14 10:14:00">2025-05-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Shawn Young</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><div class="js-pjax"><script>(() => {
+  let initFn = window.walineFn || null
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const destroyWaline = ele => ele.destroy()
+
+  const initWaline = (Fn, el = document, path = window.location.pathname) => {
+    const waline = Fn({
+      el: el.querySelector('#waline-wrap'),
+      serverURL: 'https://waline.shawnyoung.top',
+      pageview: false,
+      dark: 'html[data-theme="dark"]',
+      comment: false,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyWaline = () => {
+        destroyWaline(waline)
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const loadWaline = (el, path) => {
+    if (initFn) initWaline(initFn, el, path)
+    else {
+      btf.getCSS('https://cdn.jsdelivr.net/npm/@waline/client@3.15.2/dist/waline.min.css')
+        .then(() => import('https://cdn.jsdelivr.net/npm/@waline/client@3.15.2/dist/waline.min.js'))
+        .then(({ init }) => {
+          initFn = init || Waline.init
+          initWaline(initFn, el, path)
+          window.walineFn = initFn
+        })
+    }
+  }
+
+  if (isShuoshuo) {
+    'Waline' === 'Waline'
+      ? window.shuoshuoComment = { loadComment: loadWaline } 
+      : window.loadOtherComment = loadWaline
+    return
+  }
+
+  if ('Waline' === 'Waline' || !false) {
+    if (false) btf.loadComment(document.getElementById('waline-wrap'),loadWaline)
+    else setTimeout(loadWaline, 0)
+  } else {
+    window.loadOtherComment = loadWaline
+  }
+})()</script></div><script async data-pjax src="https://events.vercount.one/js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>

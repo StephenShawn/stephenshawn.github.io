@@ -1,69 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>在Nodejs中使用 Playwright</title>
-    <url>/2025/02/03/automate/Playwright/</url>
-    <content><![CDATA[<h3 id="安装-Playwright"><a href="#安装-Playwright" class="headerlink" title="安装 Playwright"></a>安装 Playwright</h3><blockquote>
-<p>首先，确保你已经安装了 <strong>Node.js</strong>。可以通过以下命令来检查是否已经安装 Node.js：</p>
-</blockquote>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node -v</span><br><span class="line">npm -v</span><br></pre></td></tr></table></figure>
+    <title>git配置SSH密钥</title>
+    <url>/2025/01/31/git/GitRSA/</url>
+    <content><![CDATA[<h3 id="检查是否已有-SSH-密钥"><a href="#检查是否已有-SSH-密钥" class="headerlink" title="检查是否已有 SSH 密钥"></a>检查是否已有 SSH 密钥</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">ls</span> -al ~/.ssh</span><br></pre></td></tr></table></figure>
 
+<p>Windows 下的路径为 <code>C:\Users\&lt;用户名&gt;\.ssh</code>。如果目录中已存在 <code>id_ed25519</code> 与 <code>id_ed25519.pub</code>（或旧格式的 <code>id_rsa</code> 与 <code>id_rsa.pub</code>），可以跳过生成步骤，直接查看并添加公钥；否则继续下一步。</p>
+<h3 id="生成新的-SSH-密钥"><a href="#生成新的-SSH-密钥" class="headerlink" title="生成新的 SSH 密钥"></a>生成新的 SSH 密钥</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -C <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>-t ed25519</code> 指定密钥类型，比 <code>rsa</code> 更短更安全；系统较旧不支持时可改用 <code>ssh-keygen -t rsa -b 4096 -C &quot;your_email@example.com&quot;</code>。</li>
+<li><code>-C</code> 只是给密钥附加一段注释，通常填你在 Git 服务提供商（如 GitHub）上注册的邮箱地址，便于区分不同密钥。</li>
+</ul>
+<p>执行命令后会依次提示三项内容，一般情况下直接按回车键使用默认设置即可：</p>
+<ol>
+<li>密钥保存位置，默认 <code>~/.ssh/id_ed25519</code></li>
+<li>设置密码（passphrase），可以为空，直接回车</li>
+<li>再次输入密码确认</li>
+</ol>
 <span id="more"></span>
 
-<blockquote>
-<p>如果没有安装 Node.js，你可以从 <a href="https://nodejs.org/">Node.js 官网</a> 下载并安装最新版本的 Node.js。</p>
-</blockquote>
-<h3 id="初始化-Node-js-项目"><a href="#初始化-Node-js-项目" class="headerlink" title="初始化 Node.js 项目"></a><strong>初始化 Node.js 项目</strong></h3><blockquote>
-<p>如果你还没有创建 Node.js 项目，可以通过以下命令初始化一个新的 Node.js 项目：</p>
-</blockquote>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> my-playwright-project</span><br><span class="line"><span class="built_in">cd</span> my-playwright-project</span><br><span class="line">npm init -y</span><br></pre></td></tr></table></figure>
+<h3 id="启动-ssh-agent-并添加密钥"><a href="#启动-ssh-agent-并添加密钥" class="headerlink" title="启动 ssh-agent 并添加密钥"></a>启动 ssh-agent 并添加密钥</h3><p>把私钥交给 ssh-agent 管理后，即使设置了 passphrase 也不必每次操作都输入。</p>
+<p>Windows 需要在<u><strong>管理员</strong></u>身份的 PowerShell 中先启动 ssh-agent 服务：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Set-Service</span> <span class="literal">-Name</span> ssh<span class="literal">-agent</span> <span class="literal">-StartupType</span> Automatic</span><br><span class="line"><span class="built_in">Start-Service</span> ssh<span class="literal">-agent</span></span><br></pre></td></tr></table></figure>
 
-<blockquote>
-<p>这将会创建一个 <code>package.json</code> 文件，管理你的项目依赖。</p>
-</blockquote>
-<h3 id="安装-Playwright-1"><a href="#安装-Playwright-1" class="headerlink" title="安装 Playwright"></a><strong>安装 Playwright</strong></h3><p>你可以使用 <strong>npm</strong> 或 <strong>yarn</strong> 来安装 Playwright。执行以下命令安装 Playwright 和浏览器依赖：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright</span><br></pre></td></tr></table></figure>
+<p>然后在普通终端中执行：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">eval</span> <span class="string">&quot;<span class="subst">$(ssh-agent -s)</span>&quot;</span></span><br><span class="line">ssh-add ~/.ssh/id_ed25519</span><br></pre></td></tr></table></figure>
 
-<blockquote>
-<p>默认情况下，Playwright 会安装必要的浏览器二进制文件（Chromium、Firefox 和 WebKit），因此它会比较大。如果你只需要安装特定的浏览器，你可以选择安装指定的浏览器包：</p>
-</blockquote>
+<p>macOS 若希望把密码存入钥匙串，可使用：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh-add --apple-use-keychain ~/.ssh/id_ed25519</span><br></pre></td></tr></table></figure>
+
+<h3 id="查看并复制公钥"><a href="#查看并复制公钥" class="headerlink" title="查看并复制公钥"></a>查看并复制公钥</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">cat</span> ~/.ssh/id_ed25519.pub</span><br></pre></td></tr></table></figure>
+
+<p>Windows 也可以直接用记事本打开：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">notepad <span class="variable">$env:USERPROFILE</span>\.ssh\id_ed25519.pub</span><br></pre></td></tr></table></figure>
+
+<p>复制输出的完整内容（以 <code>ssh-ed25519</code> 开头），粘贴到 Git 服务提供商的 SSH 密钥设置页：</p>
 <ul>
-<li><p><strong>只安装 Chromium</strong>:</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-chromium</span><br></pre></td></tr></table></figure>
-</li>
-<li><p><strong>只安装 Firefox</strong>:</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-firefox</span><br></pre></td></tr></table></figure>
-</li>
-<li><p><strong>只安装 WebKit</strong>:</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install playwright-webkit</span><br></pre></td></tr></table></figure></li>
+<li>GitHub：Settings → SSH and GPG keys → New SSH key</li>
+<li>Gitee：设置 → SSH 公钥</li>
 </ul>
-<h3 id="验证安装"><a href="#验证安装" class="headerlink" title="验证安装"></a><strong>验证安装</strong></h3><blockquote>
-<p>安装完成后，你可以创建一个简单的脚本来测试 Playwright 是否工作正常：</p>
-</blockquote>
-<blockquote>
-<p>你可以创建一个文件 <code>test.js</code>，并添加以下内容：</p>
-</blockquote>
-<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">const</span> &#123; chromium &#125; = <span class="built_in">require</span>(<span class="string">&quot;playwright&quot;</span>);</span><br><span class="line"></span><br><span class="line">(<span class="title function_">async</span> () =&gt; &#123;</span><br><span class="line">  <span class="comment">// 启动浏览器</span></span><br><span class="line">  <span class="keyword">const</span> browser = <span class="keyword">await</span> chromium.<span class="title function_">launch</span>(&#123; <span class="attr">headless</span>: <span class="literal">false</span> &#125;);</span><br><span class="line">  <span class="keyword">const</span> page = <span class="keyword">await</span> browser.<span class="title function_">newPage</span>();</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 打开一个页面</span></span><br><span class="line">  <span class="keyword">await</span> page.<span class="title function_">goto</span>(<span class="string">&quot;https://example.com&quot;</span>);</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 截图保存</span></span><br><span class="line">  <span class="keyword">await</span> page.<span class="title function_">screenshot</span>(&#123; <span class="attr">path</span>: <span class="string">&quot;example.png&quot;</span> &#125;);</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 关闭浏览器</span></span><br><span class="line">  <span class="keyword">await</span> browser.<span class="title function_">close</span>();</span><br><span class="line">&#125;)();</span><br></pre></td></tr></table></figure>
+<h3 id="测试-SSH-连接"><a href="#测试-SSH-连接" class="headerlink" title="测试 SSH 连接"></a>测试 SSH 连接</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh -T git@github.com</span><br></pre></td></tr></table></figure>
 
-<blockquote>
-<p>然后，运行脚本：</p>
-</blockquote>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node test.js</span><br></pre></td></tr></table></figure>
+<p>首次连接会提示主机指纹，输入 <code>yes</code> 确认。看到类似 <code>Hi &lt;用户名&gt;! You&#39;ve successfully authenticated, but GitHub does not provide shell access.</code> 的提示即表示配置成功（GitHub 不提供 shell 登录，所以不会出现欢迎信息）。</p>
+<p>Gitee 对应的测试命令：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh -T git@gitee.com</span><br></pre></td></tr></table></figure>
 
-<blockquote>
-<p>如果一切正常，Playwright 会启动一个 Chromium 浏览器实例并打开 <code>https://example.com</code>，然后保存页面截图为 <code>example.png</code>。</p>
-</blockquote>
-<h3 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a><strong>常见问题</strong></h3><ul>
-<li>如果你在安装过程中遇到浏览器二进制文件下载失败的情况，确保你的网络连接正常，并且没有防火墙或代理阻止下载。</li>
-<li>Playwright 会在安装时自动下载 Chromium、Firefox 和 WebKit。如果你不需要某个浏览器，可以手动卸载它们，或者仅安装你需要的特定浏览器。</li>
+<h3 id="使用-SSH-地址克隆与切换远程地址"><a href="#使用-SSH-地址克隆与切换远程地址" class="headerlink" title="使用 SSH 地址克隆与切换远程地址"></a>使用 SSH 地址克隆与切换远程地址</h3><p>使用 SSH 协议克隆仓库：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> git@github.com:username/repository.git</span><br></pre></td></tr></table></figure>
+
+<p>已有仓库若原本使用 HTTPS 地址，可切换为 SSH：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git remote set-url origin git@github.com:username/repository.git</span><br></pre></td></tr></table></figure>
+
+<h3 id="指定使用哪个密钥（多密钥场景）"><a href="#指定使用哪个密钥（多密钥场景）" class="headerlink" title="指定使用哪个密钥（多密钥场景）"></a>指定使用哪个密钥（多密钥场景）</h3><p>当本机存在多个密钥（例如个人与公司账号各一把）时，可在 <code>~/.ssh/config</code> 中为不同主机指定私钥：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Host github.com</span><br><span class="line">  HostName github.com</span><br><span class="line">  User git</span><br><span class="line">  IdentityFile ~/.ssh/id_ed25519</span><br><span class="line">  IdentitiesOnly yes</span><br></pre></td></tr></table></figure>
+
+<p><code>IdentitiesOnly yes</code> 表示只使用指定的私钥，避免 ssh-agent 中的其他密钥干扰。</p>
+<h3 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h3><p><strong>Permission denied (publickey)</strong></p>
+<ul>
+<li>公钥没有添加到服务端，或添加的公钥与当前使用的私钥不匹配</li>
+<li>ssh-agent 未启动，私钥没有通过 <code>ssh-add</code> 加载</li>
+<li>排查方式：<code>ssh -vT git@github.com</code> 查看握手过程</li>
 </ul>
-<hr>
-<blockquote>
-<p>通过这些步骤，你就可以在 Node.js 环境中成功安装并使用 Playwright 进行浏览器自动化操作。</p>
-</blockquote>
+<p><strong>Connection timed out &#x2F; 22 端口不通</strong></p>
+<p>部分网络会屏蔽 22 端口，可在 <code>~/.ssh/config</code> 中让 GitHub 走 443 端口：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Host github.com</span><br><span class="line">  HostName ssh.github.com</span><br><span class="line">  Port 443</span><br><span class="line">  User git</span><br></pre></td></tr></table></figure>
+
+<p><strong>Could not open a connection to your authentication agent</strong></p>
+<p>Windows 上 ssh-agent 服务未启动，按上文用管理员 PowerShell 启动服务后重试。</p>
 ]]></content>
       <tags>
-        <tag>BrowserAutomation</tag>
+        <tag>git</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Hexo Theme Butterfly — npm 安装指南</title>
+    <url>/2026/12/18/blog/HexoButterfly/</url>
+    <content><![CDATA[<blockquote>
+<p>来源：<a href="https://butterfly.js.org/posts/21cfbf15/">Butterfly 文档(一) 快速开始</a></p>
+<p>Butterfly（<code>hexo-theme-butterfly</code>）是基于 <code>hexo-theme-melody</code> 开发的 Hexo 主题。</p>
+</blockquote>
+<span id="more"></span>
+
+<hr>
+<h2 id="安装方式总览"><a href="#安装方式总览" class="headerlink" title="安装方式总览"></a>安装方式总览</h2><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>适用场景</th>
+<th>主题文件位置</th>
+<th>升级方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Git（稳定版，建议）</td>
+<td>追求稳定</td>
+<td><code>themes/butterfly</code></td>
+<td>主题目录执行 <code>git pull</code></td>
+</tr>
+<tr>
+<td>Git（测试版 &#x2F; dev）</td>
+<td>想用最新功能（可能有 Bug）</td>
+<td><code>themes/butterfly</code></td>
+<td>主题目录执行 <code>git pull</code></td>
+</tr>
+<tr>
+<td><strong>npm</strong></td>
+<td>习惯 npm 管理依赖</td>
+<td><code>node_modules</code></td>
+<td>Hexo 根目录执行 <code>npm update</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="npm-安装（本文重点）"><a href="#npm-安装（本文重点）" class="headerlink" title="npm 安装（本文重点）"></a>npm 安装（本文重点）</h2><blockquote>
+<p>⚠️ 注意事项：</p>
+<ul>
+<li>此方法<strong>只支持 Hexo 5.0.0 以上版本</strong>。</li>
+<li>通过 npm 安装<strong>不会</strong>在 <code>themes</code> 里生成主题文件夹，而是在 <strong><code>node_modules</code></strong> 里生成。</li>
+</ul>
+</blockquote>
+<h3 id="安装命令"><a href="#安装命令" class="headerlink" title="安装命令"></a>安装命令</h3><p>在你的 <strong>Hexo 根目录</strong>执行：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install hexo-theme-butterfly</span><br></pre></td></tr></table></figure>
+
+<h3 id="启用主题"><a href="#启用主题" class="headerlink" title="启用主题"></a>启用主题</h3><p>修改 Hexo 根目录下的 <code>_config.yml</code>，把主题改为 <code>butterfly</code>：</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">theme:</span> <span class="string">butterfly</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="升级"><a href="#升级" class="headerlink" title="升级"></a>升级</h3><p>在 <strong>Hexo 根目录</strong>下执行：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm update hexo-theme-butterfly</span><br></pre></td></tr></table></figure>
+
+<h3 id="安装渲染器（如未安装）"><a href="#安装渲染器（如未安装）" class="headerlink" title="安装渲染器（如未安装）"></a>安装渲染器（如未安装）</h3><p>如果你没有 <code>pug</code> 以及 <code>stylus</code> 的渲染器，请下载安装：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install hexo-renderer-pug hexo-renderer-stylus --save</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="附：Git-安装方式（对照参考）"><a href="#附：Git-安装方式（对照参考）" class="headerlink" title="附：Git 安装方式（对照参考）"></a>附：Git 安装方式（对照参考）</h2><h3 id="稳定版（建议）"><a href="#稳定版（建议）" class="headerlink" title="稳定版（建议）"></a>稳定版（建议）</h3><p>在 Hexo 根目录下：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> -b master https://gitee.com/immyw/hexo-theme-butterfly.git themes/butterfly</span><br></pre></td></tr></table></figure>
+
+<h3 id="测试版（可能存在-Bugs）"><a href="#测试版（可能存在-Bugs）" class="headerlink" title="测试版（可能存在 Bugs）"></a>测试版（可能存在 Bugs）</h3><p>如果想要安装比较新的 <code>dev</code> 分支：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> -b dev https://github.com/jerryc127/hexo-theme-butterfly.git themes/dev</span><br></pre></td></tr></table></figure>
+
+<h3 id="升级-1"><a href="#升级-1" class="headerlink" title="升级"></a>升级</h3><p>在主题目录下运行：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git pull</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="升级后的注意事项"><a href="#升级后的注意事项" class="headerlink" title="升级后的注意事项"></a>升级后的注意事项</h2><p>升级完成后，请到 GitHub 的 <strong>Releases</strong> 界面查看新版的更新内容，里面有标注 <code>_config</code> 文件的变更内容（如有），请根据实际情况更新你的配置。</p>
+<hr>
+<h2 id="配置建议：使用-config-butterfly-yml"><a href="#配置建议：使用-config-butterfly-yml" class="headerlink" title="配置建议：使用 _config.butterfly.yml"></a>配置建议：使用 <code>_config.butterfly.yml</code></h2><p>为减少升级主题后带来的不便，建议（可不做）：</p>
+<ol>
+<li>在 Hexo <strong>根目录</strong>创建一个文件 <code>_config.butterfly.yml</code>。</li>
+<li>把<strong>主题目录</strong>的 <code>_config.yml</code> <strong>内容</strong>复制到 <code>_config.butterfly.yml</code>。</li>
+</ol>
+<blockquote>
+<p>⚠️ 注意：</p>
+<ul>
+<li>复制的是<strong>主题</strong>的 <code>_config.yml</code>，而不是 Hexo 的 <code>_config.yml</code>。</li>
+<li><strong>不要</strong>把主题目录的 <code>_config.yml</code> 删掉。</li>
+<li>以后只需在 <code>_config.butterfly.yml</code> 进行配置即可；一旦使用了它，主题目录 <code>_config.yml</code> 将不再生效。</li>
+</ul>
+</blockquote>
+<p><strong>合并规则</strong>：Hexo 会自动合并主题中的 <code>_config.yml</code> 和 <code>_config.butterfly.yml</code>，若存在同名配置，会使用 <code>_config.butterfly.yml</code> 的（优先级更高）。</p>
+<hr>
+<h2 id="快速命令速查"><a href="#快速命令速查" class="headerlink" title="快速命令速查"></a>快速命令速查</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># npm 安装</span></span><br><span class="line">npm install hexo-theme-butterfly</span><br><span class="line"></span><br><span class="line"><span class="comment"># npm 升级</span></span><br><span class="line">npm update hexo-theme-butterfly</span><br><span class="line"></span><br><span class="line"><span class="comment"># 安装渲染器（如缺）</span></span><br><span class="line">npm install hexo-renderer-pug hexo-renderer-stylus --save</span><br><span class="line"></span><br><span class="line"><span class="comment"># 启用主题：_config.yml 中设置</span></span><br><span class="line"><span class="comment"># theme: butterfly</span></span><br></pre></td></tr></table></figure>
+]]></content>
+      <tags>
+        <tag>hexo</tag>
       </tags>
   </entry>
   <entry>
@@ -269,562 +368,1050 @@
       </tags>
   </entry>
   <entry>
-    <title>微博图床失效解决方法</title>
-    <url>/2025/04/11/blog/ImageHost/</url>
-    <content><![CDATA[<h4 id="下载BlogHelper-Browse-1-0-30-at-SourceForge-net"><a href="#下载BlogHelper-Browse-1-0-30-at-SourceForge-net" class="headerlink" title="下载BlogHelper - Browse &#x2F;1.0.30 at SourceForge.net"></a>下载<a href="https://sourceforge.net/projects/bloghelper.mirror/files/1.0.30/">BlogHelper - Browse &#x2F;1.0.30 at SourceForge.net</a></h4><span id="more"></span>
+    <title>git配置用户名和密码</title>
+    <url>/2025/05/14/git/GitUser/</url>
+    <content><![CDATA[<h3 id="配置的作用范围"><a href="#配置的作用范围" class="headerlink" title="配置的作用范围"></a>配置的作用范围</h3><p>Git 的用户名和邮箱配置分为三个层级，优先级由低到高：</p>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>参数</th>
+<th>作用对象</th>
+<th>配置文件位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>系统</td>
+<td><code>--system</code></td>
+<td>本机所有用户的所有仓库</td>
+<td>Linux&#x2F;macOS：<code>/etc/gitconfig</code>；Windows：<code>C:\Program Files\Git\etc\gitconfig</code></td>
+</tr>
+<tr>
+<td>全局</td>
+<td><code>--global</code></td>
+<td>当前用户的所有仓库</td>
+<td><code>~/.gitconfig</code>，Windows 为 <code>C:\Users\&lt;用户名&gt;\.gitconfig</code></td>
+</tr>
+<tr>
+<td>仓库</td>
+<td>不带参数</td>
+<td>仅当前仓库</td>
+<td>仓库目录下的 <code>.git/config</code></td>
+</tr>
+</tbody></table>
+<p>遵循就近原则：仓库级配置会覆盖全局配置，全局配置会覆盖系统配置。</p>
+<h3 id="全局配置"><a href="#全局配置" class="headerlink" title="全局配置"></a>全局配置</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global user.name <span class="string">&quot;Your Name&quot;</span></span><br><span class="line">git config --global user.email <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
 
-<h4 id="登陆微博账号，再启动新浪图床如下"><a href="#登陆微博账号，再启动新浪图床如下" class="headerlink" title="登陆微博账号，再启动新浪图床如下"></a>登陆微博账号，再启动新浪图床如下</h4><p><img src="https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0eg6z69jdj308105374f.jpg" alt="新浪图床启动"></p>
-<h4 id="上传包含本地图片的-md-文件-先用Typora-编辑好-md-文件-，得到替换图片连接后的-md-文件"><a href="#上传包含本地图片的-md-文件-先用Typora-编辑好-md-文件-，得到替换图片连接后的-md-文件" class="headerlink" title="上传包含本地图片的 md 文件(先用Typora 编辑好 md 文件)，得到替换图片连接后的 md 文件"></a>上传包含本地图片的 md 文件(先用<a href="https://typoraio.cn/">Typora </a>编辑好 md 文件)，得到替换图片连接后的 md 文件</h4><p><img src="https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0eg6zboy0j306t05fgls.jpg" alt="新浪图床图片上传"></p>
-<h4 id="将得到的-md-文件中图片地址修改"><a href="#将得到的-md-文件中图片地址修改" class="headerlink" title="将得到的 md 文件中图片地址修改"></a>将得到的 md 文件中图片地址修改</h4><blockquote>
-<p>例如得到的图片地址为: <code>http://ww3.sinaimg.cn/large/008qTdeRly1i0edw9eafdj31ao0t6q42.jpg</code>该地址不能正常访问</p>
-<p>将其改为<code>https://cdn.cdnjson.com/tvax3.sinaimg.cn/large/008qTdeRly1i0edw9eafdj31ao0t6q42.jpg</code></p>
-<p>就是将前缀<code>http://ww3.sinaimg.cn</code>改为<code>https://cdn.cdnjson.com/tvax3.sinaimg.cn</code></p>
-</blockquote>
+<span id="more"></span>
+
+<p><code>user.name</code> 是提交记录中显示的名字；<code>user.email</code> 建议与 Git 服务提供商（GitHub、Gitee 等）账号绑定的邮箱保持一致，否则提交无法正确关联到你的账号，贡献统计也不会显示。</p>
+<h3 id="仓库级配置"><a href="#仓库级配置" class="headerlink" title="仓库级配置"></a>仓库级配置</h3><p>进入某个仓库目录后执行，不带 <code>--global</code> 参数，配置只对该仓库生效：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config user.name <span class="string">&quot;Your Name&quot;</span></span><br><span class="line">git config user.email <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>常用于在同一台电脑上区分公司项目与个人项目的提交身份。</p>
+<h3 id="全局配置查看"><a href="#全局配置查看" class="headerlink" title="全局配置查看"></a>全局配置查看</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --list</span><br></pre></td></tr></table></figure>
+
+<h3 id="系统全局配置查看"><a href="#系统全局配置查看" class="headerlink" title="系统全局配置查看"></a>系统全局配置查看</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --system --list</span><br></pre></td></tr></table></figure>
+
+<h3 id="当前生效配置查看"><a href="#当前生效配置查看" class="headerlink" title="当前生效配置查看"></a>当前生效配置查看</h3><p><code>--list</code> 只显示单一层级的配置。想查看当前仓库最终生效的完整配置（三层合并后的结果），使用：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --list --show-origin</span><br></pre></td></tr></table></figure>
+
+<p><code>--show-origin</code> 会在每条配置后标注它来自哪个文件，便于定位是哪一层在起作用。</p>
+<p>查看单项配置：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config user.name</span><br><span class="line">git config user.email</span><br></pre></td></tr></table></figure>
+
+<h3 id="全局配置删除"><a href="#全局配置删除" class="headerlink" title="全局配置删除"></a>全局配置删除</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --global --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
+
+<h3 id="仓库级配置删除"><a href="#仓库级配置删除" class="headerlink" title="仓库级配置删除"></a>仓库级配置删除</h3><p>在对应仓库目录下执行：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
+
+<h3 id="系统全局配置删除"><a href="#系统全局配置删除" class="headerlink" title="系统全局配置删除"></a>系统全局配置删除</h3><p>系统配置会影响系统上所有用户的所有 Git 仓库，操作时需谨慎。删除系统配置的用户和邮箱信息，使用以下命令：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --system --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --system --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
+
+<h3 id="记住密码（凭据存储）"><a href="#记住密码（凭据存储）" class="headerlink" title="记住密码（凭据存储）"></a>记住密码（凭据存储）</h3><p>Git 本身不会保存账号密码，拉取和推送时输入的凭据由凭据管理器缓存。Windows 默认使用 Git Credential Manager：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global credential.helper manager</span><br></pre></td></tr></table></figure>
+
+<p>首次输入账号密码后会保存到 Windows 凭据管理器，后续无需重复输入。Linux 上可改用 <code>store</code>（明文保存在 <code>~/.git-credentials</code>）或 <code>cache</code>（仅在内存中缓存，可配合 <code>--timeout</code> 设置有效期）：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global credential.helper store</span><br><span class="line">git config --global credential.helper <span class="string">&#x27;cache --timeout=3600&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>如需清除已保存的凭据：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --<span class="built_in">unset</span> credential.helper</span><br></pre></td></tr></table></figure>
+
+<p>Windows 下还需在「控制面板 → 凭据管理器 → Windows 凭据」中删除对应的 <code>git:</code> 条目。</p>
+<h3 id="多账号：按目录自动切换身份"><a href="#多账号：按目录自动切换身份" class="headerlink" title="多账号：按目录自动切换身份"></a>多账号：按目录自动切换身份</h3><p><code>includeIf</code> 可以按仓库所在路径自动加载不同配置。在 <code>~/.gitconfig</code> 中追加：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">[includeIf &quot;gitdir:~/work/&quot;]</span><br><span class="line">    path = ~/.gitconfig-work</span><br></pre></td></tr></table></figure>
+
+<p>然后新建 <code>~/.gitconfig-work</code>，写入工作身份：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">[user]</span><br><span class="line">    name = Work Name</span><br><span class="line">    email = work@example.com</span><br></pre></td></tr></table></figure>
+
+<p>这样 <code>~/work/</code> 目录下的仓库自动使用工作身份，其他目录继续使用全局身份。</p>
+<h3 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h3><p><strong>提交显示的作者信息不对</strong></p>
+<p>先用 <code>git config --list --show-origin</code> 确认当前生效的来源，再修改对应层级的配置。</p>
+<p><strong>修改配置后历史提交没有变化</strong></p>
+<p><code>user.name</code> 与 <code>user.email</code> 只影响之后的提交，已有提交的作者信息需要通过 <code>git commit --amend</code> 或 <code>git rebase</code> 重写。</p>
+<p><strong>中文文件名显示为转义字符</strong></p>
+<p>执行 <code>git config --global core.quotepath false</code>，<code>git status</code> 等命令即可正常显示中文文件名。</p>
 ]]></content>
       <tags>
-        <tag>blog</tag>
+        <tag>git</tag>
       </tags>
   </entry>
   <entry>
-    <title>IntelliJ idea 常用快捷键</title>
-    <url>/2025/10/01/idea/keyshort/</url>
-    <content><![CDATA[<h2 id="IntelliJ-常用快捷键表格，涵盖代码编辑、导航搜索、重构调试等核心场景，按功能模块分类呈现："><a href="#IntelliJ-常用快捷键表格，涵盖代码编辑、导航搜索、重构调试等核心场景，按功能模块分类呈现：" class="headerlink" title="IntelliJ 常用快捷键表格，涵盖代码编辑、导航搜索、重构调试等核心场景，按功能模块分类呈现："></a>IntelliJ 常用快捷键表格，涵盖代码编辑、导航搜索、重构调试等核心场景，按功能模块分类呈现：</h2><span id="more"></span>
-<h3 id="一、基础编辑快捷键"><a href="#一、基础编辑快捷键" class="headerlink" title="一、基础编辑快捷键"></a><strong>一、基础编辑快捷键</strong></h3><table>
+    <title>VS Code 默认键盘快捷键参考</title>
+    <url>/2026/12/18/vscode/keyshort/</url>
+    <content><![CDATA[<blockquote>
+<p>来源：<a href="https://vscode.js.cn/docs/reference/default-keybindings">VS Code 官方文档 - 默认键盘快捷键参考</a></p>
+<p>说明：以下按键均基于<strong>标准美式键盘布局</strong>（Windows &#x2F; Linux）显示。macOS 通常将 <code>Ctrl</code> 映射为 <code>Cmd(⌘)</code>、<code>Alt</code> 映射为 <code>Option(⌥)</code>。</p>
+<p>查看完整列表：命令面板 → <strong>首选项: 打开默认键盘快捷方式 (JSON)</strong>；或在键盘快捷方式编辑器「更多操作 (…)」中选 <strong>显示系统按键绑定</strong>。</p>
+</blockquote>
+<span id="more"></span>
+
+<hr>
+<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><ul>
+<li><a href="#%E5%9F%BA%E7%A1%80%E7%BC%96%E8%BE%91">基础编辑</a></li>
+<li><a href="#%E4%B8%B0%E5%AF%8C%E8%AF%AD%E8%A8%80%E7%BC%96%E8%BE%91">丰富语言编辑</a></li>
+<li><a href="#%E5%AF%BC%E8%88%AA">导航</a></li>
+<li><a href="#%E7%BC%96%E8%BE%91%E5%99%A8%E7%AA%97%E5%8F%A3%E7%AE%A1%E7%90%86">编辑器&#x2F;窗口管理</a></li>
+<li><a href="#%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86">文件管理</a></li>
+<li><a href="#%E6%98%BE%E7%A4%BA">显示</a></li>
+<li><a href="#%E6%90%9C%E7%B4%A2">搜索</a></li>
+<li><a href="#%E6%90%9C%E7%B4%A2%E7%BC%96%E8%BE%91%E5%99%A8">搜索编辑器</a></li>
+<li><a href="#%E9%A6%96%E9%80%89%E9%A1%B9">首选项</a></li>
+<li><a href="#chatai-%E8%81%8A%E5%A4%A9">Chat（AI 聊天）</a></li>
+<li><a href="#%E8%B0%83%E8%AF%95">调试</a></li>
+<li><a href="#%E4%BB%BB%E5%8A%A1">任务</a></li>
+</ul>
+<hr>
+<h2 id="基础编辑"><a href="#基础编辑" class="headerlink" title="基础编辑"></a>基础编辑</h2><table>
 <thead>
 <tr>
-<th><strong>快捷键组合</strong></th>
-<th><strong>功能描述</strong></th>
-<th><strong>适用场景</strong></th>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>Ctrl + C</code></td>
-<td>复制光标所在行或选中内容</td>
-<td>快速复制代码块</td>
+<td>剪切行（空选定内容）</td>
+<td>Ctrl+X</td>
+<td>editor.action.clipboardCutAction</td>
 </tr>
 <tr>
-<td><code>Ctrl + V</code></td>
-<td>粘贴内容</td>
-<td>粘贴复制的代码或文本</td>
+<td>复制行（空选定内容）</td>
+<td>Ctrl+C</td>
+<td>editor.action.clipboardCopyAction</td>
 </tr>
 <tr>
-<td><code>Ctrl + X</code></td>
-<td>剪切光标所在行或选中内容</td>
-<td>移动代码行</td>
+<td>粘贴</td>
+<td>Ctrl+V</td>
+<td>editor.action.clipboardPasteAction</td>
 </tr>
 <tr>
-<td><code>Ctrl + D</code></td>
-<td>复制并粘贴当前行或选中内容到下方</td>
-<td>快速复制多行重复代码</td>
+<td>删除行</td>
+<td>Ctrl+Shift+K</td>
+<td>editor.action.deleteLines</td>
 </tr>
 <tr>
-<td><code>Ctrl + Y</code></td>
-<td>删除光标所在行或选中行</td>
-<td>快速删除整行</td>
+<td>在下方插入行</td>
+<td>Ctrl+Enter</td>
+<td>editor.action.insertLineAfter</td>
 </tr>
 <tr>
-<td><code>Ctrl + Z</code></td>
-<td>撤销上一步操作</td>
-<td>恢复误操作</td>
+<td>在上方插入行</td>
+<td>Ctrl+Shift+Enter</td>
+<td>editor.action.insertLineBefore</td>
 </tr>
 <tr>
-<td><code>Ctrl + Shift + Z</code></td>
-<td>取消撤销（重做）</td>
-<td>恢复被撤销的操作</td>
+<td>向下移动行</td>
+<td>Alt+↓</td>
+<td>editor.action.moveLinesDownAction</td>
 </tr>
 <tr>
-<td><code>Shift + Enter</code></td>
-<td>在当前行下方插入空行并定位光标</td>
-<td>快速开始新行</td>
+<td>向上移动行</td>
+<td>Alt+↑</td>
+<td>editor.action.moveLinesUpAction</td>
 </tr>
 <tr>
-<td><code>Ctrl + Shift + Enter</code></td>
-<td>自动补全代码末尾分号并换行</td>
-<td>快速结束当前语句</td>
+<td>向下复制行</td>
+<td>Shift+Alt+↓</td>
+<td>editor.action.copyLinesDownAction</td>
+</tr>
+<tr>
+<td>向上复制行</td>
+<td>Shift+Alt+↑</td>
+<td>editor.action.copyLinesUpAction</td>
+</tr>
+<tr>
+<td>撤销</td>
+<td>Ctrl+Z</td>
+<td>undo</td>
+</tr>
+<tr>
+<td>恢复</td>
+<td>Ctrl+Y</td>
+<td>redo</td>
+</tr>
+<tr>
+<td>将选择添加到下一个查找匹配项</td>
+<td>Ctrl+D</td>
+<td>editor.action.addSelectionToNextFindMatch</td>
+</tr>
+<tr>
+<td>将上一个选择移至下一个查找匹配项</td>
+<td>Ctrl+K Ctrl+D</td>
+<td>editor.action.moveSelectionToNextFindMatch</td>
+</tr>
+<tr>
+<td>撤销上一个光标操作</td>
+<td>Ctrl+U</td>
+<td>cursorUndo</td>
+</tr>
+<tr>
+<td>在所选各行的末尾插入光标</td>
+<td>Shift+Alt+I</td>
+<td>editor.action.insertCursorAtEndOfEachLineSelected</td>
+</tr>
+<tr>
+<td>选择当前选定内容的所有匹配项</td>
+<td>Ctrl+Shift+L</td>
+<td>editor.action.selectHighlights</td>
+</tr>
+<tr>
+<td>选择所有出现的当前词</td>
+<td>Ctrl+F2</td>
+<td>editor.action.changeAll</td>
+</tr>
+<tr>
+<td>选择当前行</td>
+<td>Ctrl+L</td>
+<td>expandLineSelection</td>
+</tr>
+<tr>
+<td>在下方插入光标</td>
+<td>Ctrl+Alt+↓</td>
+<td>editor.action.insertCursorBelow</td>
+</tr>
+<tr>
+<td>在上方插入光标</td>
+<td>Ctrl+Alt+↑</td>
+<td>editor.action.insertCursorAbove</td>
+</tr>
+<tr>
+<td>跳转到匹配的括号</td>
+<td>Ctrl+Shift+\</td>
+<td>editor.action.jumpToBracket</td>
+</tr>
+<tr>
+<td>缩进行</td>
+<td>Ctrl+]</td>
+<td>editor.action.indentLines</td>
+</tr>
+<tr>
+<td>向左缩进行</td>
+<td>Ctrl+[</td>
+<td>editor.action.outdentLines</td>
+</tr>
+<tr>
+<td>转到行首</td>
+<td>Home</td>
+<td>cursorHome</td>
+</tr>
+<tr>
+<td>转到行尾</td>
+<td>End</td>
+<td>cursorEnd</td>
+</tr>
+<tr>
+<td>转到文件结尾</td>
+<td>Ctrl+End</td>
+<td>cursorBottom</td>
+</tr>
+<tr>
+<td>转到文件开头</td>
+<td>Ctrl+Home</td>
+<td>cursorTop</td>
+</tr>
+<tr>
+<td>向下滚动行</td>
+<td>Ctrl+↓</td>
+<td>scrollLineDown</td>
+</tr>
+<tr>
+<td>向上滚动行</td>
+<td>Ctrl+↑</td>
+<td>scrollLineUp</td>
+</tr>
+<tr>
+<td>向下滚动一页</td>
+<td>Alt+PageDown</td>
+<td>scrollPageDown</td>
+</tr>
+<tr>
+<td>向上滚动一页</td>
+<td>Alt+PageUp</td>
+<td>scrollPageUp</td>
+</tr>
+<tr>
+<td>折叠区域</td>
+<td>Ctrl+Shift+[</td>
+<td>editor.fold</td>
+</tr>
+<tr>
+<td>展开区域</td>
+<td>Ctrl+Shift+]</td>
+<td>editor.unfold</td>
+</tr>
+<tr>
+<td>切换折叠区域</td>
+<td>Ctrl+K Ctrl+L</td>
+<td>editor.toggleFold</td>
+</tr>
+<tr>
+<td>折叠所有子区域</td>
+<td>Ctrl+K Ctrl+[</td>
+<td>editor.foldRecursively</td>
+</tr>
+<tr>
+<td>展开所有子区域</td>
+<td>Ctrl+K Ctrl+]</td>
+<td>editor.unfoldRecursively</td>
+</tr>
+<tr>
+<td>折叠所有区域</td>
+<td>Ctrl+K Ctrl+0</td>
+<td>editor.foldAll</td>
+</tr>
+<tr>
+<td>展开所有区域</td>
+<td>Ctrl+K Ctrl+J</td>
+<td>editor.unfoldAll</td>
+</tr>
+<tr>
+<td>添加行注释</td>
+<td>Ctrl+K Ctrl+C</td>
+<td>editor.action.addCommentLine</td>
+</tr>
+<tr>
+<td>删除行注释</td>
+<td>Ctrl+K Ctrl+U</td>
+<td>editor.action.removeCommentLine</td>
+</tr>
+<tr>
+<td>切换行注释</td>
+<td>Ctrl+&#x2F;</td>
+<td>editor.action.commentLine</td>
+</tr>
+<tr>
+<td>切换块注释</td>
+<td>Shift+Alt+A</td>
+<td>editor.action.blockComment</td>
+</tr>
+<tr>
+<td>查找</td>
+<td>Ctrl+F</td>
+<td>actions.find</td>
+</tr>
+<tr>
+<td>替换</td>
+<td>Ctrl+H</td>
+<td>editor.action.startFindReplaceAction</td>
+</tr>
+<tr>
+<td>查找下一个</td>
+<td>Enter</td>
+<td>editor.action.nextMatchFindAction</td>
+</tr>
+<tr>
+<td>查找上一个</td>
+<td>Shift+Enter</td>
+<td>editor.action.previousMatchFindAction</td>
+</tr>
+<tr>
+<td>选择所有出现的查找匹配项</td>
+<td>Alt+Enter</td>
+<td>editor.action.selectAllMatches</td>
+</tr>
+<tr>
+<td>切换查找区分大小写</td>
+<td>Alt+C</td>
+<td>toggleFindCaseSensitive</td>
+</tr>
+<tr>
+<td>切换查找正则表达式</td>
+<td>Alt+R</td>
+<td>toggleFindRegex</td>
+</tr>
+<tr>
+<td>切换查找全字匹配</td>
+<td>Alt+W</td>
+<td>toggleFindWholeWord</td>
+</tr>
+<tr>
+<td>切换使用 Tab 键设置焦点</td>
+<td>Ctrl+M</td>
+<td>editor.action.toggleTabFocusMode</td>
+</tr>
+<tr>
+<td>切换自动换行</td>
+<td>Alt+Z</td>
+<td>editor.action.toggleWordWrap</td>
 </tr>
 </tbody></table>
-<h3 id="二、代码格式化与重构"><a href="#二、代码格式化与重构" class="headerlink" title="二、代码格式化与重构"></a><strong>二、代码格式化与重构</strong></h3><table>
+<h2 id="丰富语言编辑"><a href="#丰富语言编辑" class="headerlink" title="丰富语言编辑"></a>丰富语言编辑</h2><table>
 <thead>
 <tr>
-<th><strong>快捷键组合</strong></th>
-<th><strong>功能描述</strong></th>
-<th><strong>适用场景</strong></th>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>Ctrl + Alt + L</code></td>
-<td>格式化代码（支持当前文件或目录）</td>
-<td>统一代码风格</td>
+<td>触发建议</td>
+<td>Ctrl+Space</td>
+<td>editor.action.triggerSuggest</td>
 </tr>
 <tr>
-<td><code>Ctrl + Alt + O</code></td>
-<td>优化导入（移除未使用的类）</td>
-<td>清理冗余导入</td>
+<td>触发参数提示</td>
+<td>Ctrl+Shift+Space</td>
+<td>editor.action.triggerParameterHints</td>
 </tr>
 <tr>
-<td><code>Shift + F6</code></td>
-<td>重命名文件、类、方法或变量</td>
-<td>重构变量名或方法名</td>
+<td>格式化文档</td>
+<td>Shift+Alt+F</td>
+<td>editor.action.formatDocument</td>
 </tr>
 <tr>
-<td><code>Ctrl + Alt + V</code></td>
-<td>自动创建变量（如 <code>new Object()</code> 后生成变量）</td>
-<td>简化对象实例化代码</td>
+<td>格式化选定内容</td>
+<td>Ctrl+K Ctrl+F</td>
+<td>editor.action.formatSelection</td>
 </tr>
 <tr>
-<td><code>Alt + Insert</code></td>
-<td>生成代码（构造函数、getter&#x2F;setter等）</td>
-<td>快速创建JavaBean模板代码</td>
+<td>转到定义</td>
+<td>F12</td>
+<td>editor.action.revealDefinition</td>
 </tr>
 <tr>
-<td><code>Ctrl + Alt + T</code></td>
-<td>用 <code>if/try/catch</code> 等语句包裹选中代码</td>
-<td>快速添加异常处理或条件判断</td>
+<td>显示悬停信息</td>
+<td>Ctrl+K Ctrl+I</td>
+<td>editor.action.showHover</td>
+</tr>
+<tr>
+<td>查看定义</td>
+<td>Alt+F12</td>
+<td>editor.action.peekDefinition</td>
+</tr>
+<tr>
+<td>在侧边打开定义</td>
+<td>Ctrl+K F12</td>
+<td>editor.action.revealDefinitionAside</td>
+</tr>
+<tr>
+<td>快速修复</td>
+<td>Ctrl+.</td>
+<td>editor.action.quickFix</td>
+</tr>
+<tr>
+<td>转到引用</td>
+<td>Shift+F12</td>
+<td>editor.action.goToReferences</td>
+</tr>
+<tr>
+<td>重命名符号</td>
+<td>F2</td>
+<td>editor.action.rename</td>
+</tr>
+<tr>
+<td>替换为下一个值</td>
+<td>Ctrl+Shift+.</td>
+<td>editor.action.inPlaceReplace.down</td>
+</tr>
+<tr>
+<td>替换为上一个值</td>
+<td>Ctrl+Shift+,</td>
+<td>editor.action.inPlaceReplace.up</td>
+</tr>
+<tr>
+<td>展开 AST 选择</td>
+<td>Shift+Alt+→</td>
+<td>editor.action.smartSelect.expand</td>
+</tr>
+<tr>
+<td>缩小 AST 选择</td>
+<td>Shift+Alt+←</td>
+<td>editor.action.smartSelect.shrink</td>
+</tr>
+<tr>
+<td>裁剪尾随空格</td>
+<td>Ctrl+K Ctrl+X</td>
+<td>editor.action.trimTrailingWhitespace</td>
+</tr>
+<tr>
+<td>更改语言模式</td>
+<td>Ctrl+K M</td>
+<td>workbench.action.editor.changeLanguageMode</td>
 </tr>
 </tbody></table>
-<h3 id="三、导航与搜索"><a href="#三、导航与搜索" class="headerlink" title="三、导航与搜索"></a><strong>三、导航与搜索</strong></h3><table>
+<h2 id="导航"><a href="#导航" class="headerlink" title="导航"></a>导航</h2><table>
 <thead>
 <tr>
-<th><strong>快捷键组合</strong></th>
-<th><strong>功能描述</strong></th>
-<th><strong>适用场景</strong></th>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>Ctrl + N</code></td>
-<td>根据类名查找类文件</td>
-<td>快速定位Java</td>
+<td>显示所有符号</td>
+<td>Ctrl+T</td>
+<td>workbench.action.showAllSymbols</td>
 </tr>
 <tr>
-<td><code>Ctrl + Shift + N</code></td>
-<td>根据文件名查找文件（支持目录，需加 <code>/</code>）</td>
-<td>搜索非Java文件（如XML、配置文件）</td>
+<td>转到行…</td>
+<td>Ctrl+G</td>
+<td>workbench.action.gotoLine</td>
 </tr>
 <tr>
-<td><code>Ctrl + F</code></td>
-<td>在当前文件内搜索文本</td>
-<td>查找局部变量或方法引用</td>
+<td>转到文件…（快速打开）</td>
+<td>Ctrl+P</td>
+<td>workbench.action.quickOpen</td>
 </tr>
 <tr>
-<td><code>Ctrl + R</code></td>
-<td>在当前文件内替换文本</td>
-<td>修改局部代码中的关键词</td>
+<td>转到符号…</td>
+<td>Ctrl+Shift+O</td>
+<td>workbench.action.gotoSymbol</td>
 </tr>
 <tr>
-<td><code>Ctrl + Shift + F</code></td>
-<td>在整个项目中搜索文本</td>
-<td>跨文件查找全局变量或接口</td>
+<td>显示问题</td>
+<td>Ctrl+Shift+M</td>
+<td>workbench.actions.view.problems</td>
 </tr>
 <tr>
-<td><code>Ctrl + B</code> &#x2F; <code>Ctrl + 左键单击</code></td>
-<td>跳转到方法&#x2F;变量的定义处</td>
-<td>查看底层实现逻辑</td>
+<td>转到下一个错误或警告</td>
+<td>F8</td>
+<td>editor.action.marker.nextInFiles</td>
 </tr>
 <tr>
-<td><code>Ctrl + E</code></td>
-<td>显示最近打开的文件列表</td>
-<td>快速切换频繁编辑的文件</td>
+<td>转到上一个错误或警告</td>
+<td>Shift+F8</td>
+<td>editor.action.marker.prevInFiles</td>
 </tr>
 <tr>
-<td><code>Alt + ←</code> &#x2F; <code>Alt + →</code></td>
-<td>切换上一个&#x2F;下一个编辑窗口</td>
-<td>在多文件间快速切换</td>
+<td>显示所有命令</td>
+<td>Ctrl+Shift+P 或 F1</td>
+<td>workbench.action.showCommands</td>
+</tr>
+<tr>
+<td>浏览编辑器组历史记录</td>
+<td>Ctrl+Tab</td>
+<td>workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup</td>
+</tr>
+<tr>
+<td>后退</td>
+<td>Alt+←</td>
+<td>workbench.action.navigateBack</td>
+</tr>
+<tr>
+<td>在快速输入中后退</td>
+<td>Alt+←</td>
+<td>workbench.action.quickInputBack</td>
+</tr>
+<tr>
+<td>前进</td>
+<td>Alt+→</td>
+<td>workbench.action.navigateForward</td>
+</tr>
+<tr>
+<td>聚焦面包屑导航</td>
+<td>Ctrl+Shift+;</td>
+<td>breadcrumbs.focus</td>
+</tr>
+<tr>
+<td>聚焦并选择面包屑导航</td>
+<td>Ctrl+Shift+.</td>
+<td>breadcrumbs.focusAndSelect</td>
 </tr>
 </tbody></table>
-<h3 id="四、调试与运行"><a href="#四、调试与运行" class="headerlink" title="四、调试与运行"></a><strong>四、调试与运行</strong></h3><table>
+<h2 id="编辑器-窗口管理"><a href="#编辑器-窗口管理" class="headerlink" title="编辑器&#x2F;窗口管理"></a>编辑器&#x2F;窗口管理</h2><table>
 <thead>
 <tr>
-<th><strong>快捷键组合</strong></th>
-<th><strong>功能描述</strong></th>
-<th><strong>适用场景</strong></th>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>Shift + F9</code></td>
-<td>启动Debug模式</td>
-<td>调试程序</td>
+<td>新建窗口</td>
+<td>Ctrl+Shift+N</td>
+<td>workbench.action.newWindow</td>
 </tr>
 <tr>
-<td><code>Shift + F10</code></td>
-<td>运行程序（非调试模式）</td>
-<td>快速执行当前项目</td>
+<td>关闭窗口</td>
+<td>Alt+F4</td>
+<td>workbench.action.closeWindow</td>
 </tr>
 <tr>
-<td><code>F8</code></td>
-<td>Debug模式下逐行执行（不进入方法）</td>
-<td>跳过无关方法，查看流程</td>
+<td>关闭编辑器</td>
+<td>Ctrl+F4</td>
+<td>workbench.action.closeActiveEditor</td>
 </tr>
 <tr>
-<td><code>F7</code></td>
-<td>Debug模式下逐行执行（进入方法）</td>
-<td>深入查看方法内部逻辑</td>
+<td>关闭文件夹</td>
+<td>Ctrl+K F</td>
+<td>workbench.action.closeFolder</td>
 </tr>
 <tr>
-<td><code>F9</code></td>
-<td>Debug模式下恢复程序运行（直到下一个断点）</td>
-<td>快速跳转到下一个断点</td>
+<td>拆分编辑器</td>
+<td>Ctrl+\</td>
+<td>workbench.action.splitEditor</td>
 </tr>
 <tr>
-<td><code>Ctrl + F8</code></td>
-<td>在当前行设置&#x2F;取消断点</td>
-<td>标记调试关键点</td>
+<td>聚焦到第一编辑器组</td>
+<td>Ctrl+1</td>
+<td>workbench.action.focusFirstEditorGroup</td>
+</tr>
+<tr>
+<td>聚焦到第二编辑器组</td>
+<td>Ctrl+2</td>
+<td>workbench.action.focusSecondEditorGroup</td>
+</tr>
+<tr>
+<td>聚焦到第三编辑器组</td>
+<td>Ctrl+3</td>
+<td>workbench.action.focusThirdEditorGroup</td>
+</tr>
+<tr>
+<td>聚焦到左侧编辑器组</td>
+<td>Ctrl+K Ctrl+←</td>
+<td>workbench.action.focusLeftGroup</td>
+</tr>
+<tr>
+<td>聚焦到右侧编辑器组</td>
+<td>Ctrl+K Ctrl+→</td>
+<td>workbench.action.focusRightGroup</td>
+</tr>
+<tr>
+<td>向左移动编辑器</td>
+<td>Ctrl+Shift+PageUp</td>
+<td>workbench.action.moveEditorLeftInGroup</td>
+</tr>
+<tr>
+<td>向右移动编辑器</td>
+<td>Ctrl+Shift+PageDown</td>
+<td>workbench.action.moveEditorRightInGroup</td>
+</tr>
+<tr>
+<td>向左移动活动编辑器组</td>
+<td>Ctrl+K ←</td>
+<td>workbench.action.moveActiveEditorGroupLeft</td>
+</tr>
+<tr>
+<td>向右移动活动编辑器组</td>
+<td>Ctrl+K →</td>
+<td>workbench.action.moveActiveEditorGroupRight</td>
+</tr>
+<tr>
+<td>将编辑器移至下一组</td>
+<td>Ctrl+Alt+→</td>
+<td>workbench.action.moveEditorToNextGroup</td>
+</tr>
+<tr>
+<td>将编辑器移至上一组</td>
+<td>Ctrl+Alt+←</td>
+<td>workbench.action.moveEditorToPreviousGroup</td>
 </tr>
 </tbody></table>
-<h3 id="五、代码生成与模板"><a href="#五、代码生成与模板" class="headerlink" title="五、代码生成与模板"></a><strong>五、代码生成与模板</strong></h3><table>
+<h2 id="文件管理"><a href="#文件管理" class="headerlink" title="文件管理"></a>文件管理</h2><table>
 <thead>
 <tr>
-<th><strong>快捷键组合&#x2F;输入</strong></th>
-<th><strong>功能描述</strong></th>
-<th><strong>示例</strong></th>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>fori</code> + <code>Tab</code></td>
-<td>生成普通for循环</td>
-<td><code>for (int i = 0; i &lt; ; i++) {}</code></td>
+<td>新建文件</td>
+<td>Ctrl+N</td>
+<td>workbench.action.files.newUntitledFile</td>
 </tr>
 <tr>
-<td><code>Ctrl + J</code></td>
-<td>插入自定义动态代码模板</td>
-<td>快速生成预设代码片段（如 <code>if-else</code>）</td>
+<td>打开文件…</td>
+<td>Ctrl+O</td>
+<td>workbench.action.files.openFile</td>
 </tr>
 <tr>
-<td><code>/**</code> + <code>Enter</code></td>
-<td>生成文档注释模板（类或方法）</td>
-<td>自动添加 <code>@param</code> <code>@return</code> 等标签</td>
+<td>保存</td>
+<td>Ctrl+S</td>
+<td>workbench.action.files.save</td>
+</tr>
+<tr>
+<td>全部保存</td>
+<td>Ctrl+K S</td>
+<td>saveAll</td>
+</tr>
+<tr>
+<td>另存为…</td>
+<td>Ctrl+Shift+S</td>
+<td>workbench.action.files.saveAs</td>
+</tr>
+<tr>
+<td>关闭</td>
+<td>Ctrl+F4</td>
+<td>workbench.action.closeActiveEditor</td>
+</tr>
+<tr>
+<td>关闭组</td>
+<td>Ctrl+K W</td>
+<td>workbench.action.closeEditorsInGroup</td>
+</tr>
+<tr>
+<td>全部关闭</td>
+<td>Ctrl+K Ctrl+W</td>
+<td>workbench.action.closeAllEditors</td>
+</tr>
+<tr>
+<td>重新打开已关闭的编辑器</td>
+<td>Ctrl+Shift+T</td>
+<td>workbench.action.reopenClosedEditor</td>
+</tr>
+<tr>
+<td>保持打开</td>
+<td>Ctrl+K Enter</td>
+<td>workbench.action.keepEditor</td>
+</tr>
+<tr>
+<td>复制活动文件的路径</td>
+<td>Ctrl+K P</td>
+<td>workbench.action.files.copyPathOfActiveFile</td>
+</tr>
+<tr>
+<td>在 Windows 中显示活动文件</td>
+<td>Ctrl+K R</td>
+<td>workbench.action.files.revealActiveFileInWindows</td>
 </tr>
 </tbody></table>
-<h3 id="六、效率提升快捷键"><a href="#六、效率提升快捷键" class="headerlink" title="六、效率提升快捷键"></a><strong>六、效率提升快捷键</strong></h3><table>
+<h2 id="显示"><a href="#显示" class="headerlink" title="显示"></a>显示</h2><table>
 <thead>
 <tr>
-<th><strong>快捷键组合</strong></th>
-<th><strong>功能描述</strong></th>
-<th><strong>优势</strong></th>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>Ctrl + W</code></td>
-<td>递进式选择代码块（连续按扩大范围）</td>
-<td>快速选中方法、类或表达式</td>
+<td>切换全屏</td>
+<td>F11</td>
+<td>workbench.action.toggleFullScreen</td>
 </tr>
 <tr>
-<td><code>Ctrl + Shift + U</code></td>
-<td>切换选中内容的大小写</td>
-<td>快速转换变量名格式（如 <code>userId</code> ↔ <code>USER_ID</code>）</td>
+<td>切换 Zen 模式</td>
+<td>Ctrl+K Z</td>
+<td>workbench.action.toggleZenMode</td>
 </tr>
 <tr>
-<td><code>Ctrl + /</code></td>
-<td>单行注释（&#x2F;&#x2F;）</td>
-<td>快速注释单行代码</td>
+<td>退出 Zen 模式</td>
+<td>Escape Escape</td>
+<td>workbench.action.exitZenMode</td>
 </tr>
 <tr>
-<td><code>Ctrl + Shift + /</code></td>
-<td>块注释（&#x2F;* *&#x2F;）</td>
-<td>注释多行代码块</td>
+<td>放大</td>
+<td>Ctrl+&#x3D;</td>
+<td>workbench.action.zoomIn</td>
 </tr>
 <tr>
-<td><code>Alt + Enter</code></td>
-<td>自动修复代码错误（如导入类、创建变量）</td>
-<td>解决语法错误或优化建议</td>
+<td>缩小</td>
+<td>Ctrl+-</td>
+<td>workbench.action.zoomOut</td>
+</tr>
+<tr>
+<td>重置缩放</td>
+<td>Ctrl+Numpad0</td>
+<td>workbench.action.zoomReset</td>
+</tr>
+<tr>
+<td>切换侧边栏可见性</td>
+<td>Ctrl+B</td>
+<td>workbench.action.toggleSidebarVisibility</td>
+</tr>
+<tr>
+<td>显示资源管理器 &#x2F; 切换焦点</td>
+<td>Ctrl+Shift+E</td>
+<td>workbench.view.explorer</td>
+</tr>
+<tr>
+<td>显示搜索</td>
+<td>Ctrl+Shift+F</td>
+<td>workbench.view.search</td>
+</tr>
+<tr>
+<td>显示源代码管理</td>
+<td>Ctrl+Shift+G</td>
+<td>workbench.view.scm</td>
+</tr>
+<tr>
+<td>显示运行</td>
+<td>Ctrl+Shift+D</td>
+<td>workbench.view.debug</td>
+</tr>
+<tr>
+<td>显示扩展</td>
+<td>Ctrl+Shift+X</td>
+<td>workbench.view.extensions</td>
+</tr>
+<tr>
+<td>显示输出</td>
+<td>Ctrl+Shift+U</td>
+<td>workbench.action.output.toggleOutput</td>
+</tr>
+<tr>
+<td>快速打开视图</td>
+<td>Ctrl+Q</td>
+<td>workbench.action.quickOpenView</td>
+</tr>
+<tr>
+<td>打开新命令提示符</td>
+<td>Ctrl+Shift+C</td>
+<td>workbench.action.terminal.openNativeConsole</td>
+</tr>
+<tr>
+<td>切换 Markdown 预览</td>
+<td>Ctrl+Shift+V</td>
+<td>markdown.togglePreview</td>
+</tr>
+<tr>
+<td>在侧边打开预览</td>
+<td>Ctrl+K V</td>
+<td>markdown.showPreviewToSide</td>
+</tr>
+<tr>
+<td>切换集成终端</td>
+<td>Ctrl+&#96;</td>
+<td>workbench.action.terminal.toggleTerminal</td>
+</tr>
+</tbody></table>
+<h2 id="搜索"><a href="#搜索" class="headerlink" title="搜索"></a>搜索</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显示搜索</td>
+<td>Ctrl+Shift+F</td>
+<td>workbench.view.search</td>
+</tr>
+<tr>
+<td>在文件中替换</td>
+<td>Ctrl+Shift+H</td>
+<td>workbench.action.replaceInFiles</td>
+</tr>
+<tr>
+<td>切换区分大小写</td>
+<td>Alt+C</td>
+<td>toggleSearchCaseSensitive</td>
+</tr>
+<tr>
+<td>切换全字匹配</td>
+<td>Alt+W</td>
+<td>toggleSearchWholeWord</td>
+</tr>
+<tr>
+<td>切换使用正则表达式</td>
+<td>Alt+R</td>
+<td>toggleSearchRegex</td>
+</tr>
+<tr>
+<td>切换搜索详细信息</td>
+<td>Ctrl+Shift+J</td>
+<td>workbench.action.search.toggleQueryDetails</td>
+</tr>
+<tr>
+<td>聚焦下一个搜索结果</td>
+<td>F4</td>
+<td>search.action.focusNextSearchResult</td>
+</tr>
+<tr>
+<td>聚焦上一个搜索结果</td>
+<td>Shift+F4</td>
+<td>search.action.focusPreviousSearchResult</td>
+</tr>
+<tr>
+<td>显示下一个搜索词</td>
+<td>↓</td>
+<td>history.showNext</td>
+</tr>
+<tr>
+<td>显示上一个搜索词</td>
+<td>↑</td>
+<td>history.showPrevious</td>
+</tr>
+</tbody></table>
+<h2 id="搜索编辑器"><a href="#搜索编辑器" class="headerlink" title="搜索编辑器"></a>搜索编辑器</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在编辑器中打开结果</td>
+<td>Alt+Enter</td>
+<td>search.action.openInEditor</td>
+</tr>
+<tr>
+<td>聚焦搜索编辑器输入框</td>
+<td>Escape</td>
+<td>search.action.focusQueryEditorWidget</td>
+</tr>
+<tr>
+<td>重新搜索</td>
+<td>Ctrl+Shift+R</td>
+<td>rerunSearchEditorSearch</td>
+</tr>
+<tr>
+<td>删除文件结果</td>
+<td>Ctrl+Shift+Backspace</td>
+<td>search.searchEditor.action.deleteFileResults</td>
+</tr>
+</tbody></table>
+<h2 id="首选项"><a href="#首选项" class="headerlink" title="首选项"></a>首选项</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打开设置</td>
+<td>Ctrl+,</td>
+<td>workbench.action.openSettings</td>
+</tr>
+<tr>
+<td>打开键盘快捷方式</td>
+<td>Ctrl+K Ctrl+S</td>
+<td>workbench.action.openGlobalKeybindings</td>
+</tr>
+<tr>
+<td>选择颜色主题</td>
+<td>Ctrl+K Ctrl+T</td>
+<td>workbench.action.selectTheme</td>
+</tr>
+</tbody></table>
+<h2 id="Chat（AI-聊天）"><a href="#Chat（AI-聊天）" class="headerlink" title="Chat（AI 聊天）"></a>Chat（AI 聊天）</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打开聊天视图</td>
+<td>Ctrl+Alt+I</td>
+<td>workbench.action.chat.open</td>
+</tr>
+<tr>
+<td>在智能体模式下打开聊天</td>
+<td>Ctrl+Shift+I</td>
+<td>workbench.action.chat.openagent</td>
+</tr>
+<tr>
+<td>打开编辑器内联聊天</td>
+<td>Ctrl+I</td>
+<td>inlineChat.start</td>
+</tr>
+<tr>
+<td>打开终端内联聊天</td>
+<td>Ctrl+I</td>
+<td>workbench.action.terminal.chat.start</td>
+</tr>
+<tr>
+<td>打开快速聊天</td>
+<td>Ctrl+Shift+Alt+L</td>
+<td>workbench.action.quickchat.toggle</td>
+</tr>
+<tr>
+<td>打开智能体选择器</td>
+<td>Ctrl+.</td>
+<td>workbench.action.chat.openModePicker</td>
+</tr>
+<tr>
+<td>打开语言模型选择器</td>
+<td>Ctrl+Alt+.</td>
+<td>workbench.action.chat.openModelPicker</td>
+</tr>
+<tr>
+<td>新建聊天会话</td>
+<td>Ctrl+N</td>
+<td>workbench.action.chat.newChat</td>
+</tr>
+<tr>
+<td>接受内联建议</td>
+<td>Tab</td>
+<td>editor.action.inlineSuggest.commit</td>
+</tr>
+</tbody></table>
+<h2 id="调试"><a href="#调试" class="headerlink" title="调试"></a>调试</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>切换断点</td>
+<td>F9</td>
+<td>editor.debug.action.toggleBreakpoint</td>
+</tr>
+<tr>
+<td>启动</td>
+<td>F5</td>
+<td>workbench.action.debug.start</td>
+</tr>
+<tr>
+<td>继续</td>
+<td>F5</td>
+<td>workbench.action.debug.continue</td>
+</tr>
+<tr>
+<td>启动（不调试）</td>
+<td>Ctrl+F5</td>
+<td>workbench.action.debug.run</td>
+</tr>
+<tr>
+<td>暂停</td>
+<td>F6</td>
+<td>workbench.action.debug.pause</td>
+</tr>
+<tr>
+<td>单步跳入</td>
+<td>F11</td>
+<td>editor.debug.action.stepInto → workbench.action.debug.stepInto</td>
+</tr>
+</tbody></table>
+<h2 id="任务"><a href="#任务" class="headerlink" title="任务"></a>任务</h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>按键</th>
+<th>命令 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>运行生成任务</td>
+<td>Ctrl+Shift+B</td>
+<td>workbench.action.tasks.build</td>
 </tr>
 </tbody></table>
 <hr>
-<h3 id="常用代码生成快捷键"><a href="#常用代码生成快捷键" class="headerlink" title="常用代码生成快捷键"></a><strong>常用代码生成快捷键</strong></h3><table>
-<thead>
-<tr>
-<th align="left">快捷键组合</th>
-<th align="left">实现效果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>Ctrl + X</code></td>
-<td align="left">删除当前行</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + D</code></td>
-<td align="left">复制当前行</td>
-</tr>
-<tr>
-<td align="left"><code>Alt + Insert</code> (或右键 Generate)</td>
-<td align="left">生成代码（如 get、set 方法、构造函数等）</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Alt + T</code></td>
-<td align="left">生成 try catch（或者 <code>Alt + Enter</code> 选择）</td>
-</tr>
-<tr>
-<td align="left"><code>CTRL + ALT + T</code></td>
-<td align="left">把选中的代码放在 <code>TRY{} IF{} ELSE{}</code> 里</td>
-</tr>
-<tr>
-<td align="left"><code>Ctr + shift + U</code></td>
-<td align="left">实现大小写之间的转化</td>
-</tr>
-<tr>
-<td align="left"><code>ALT + 回车</code></td>
-<td align="left">导入包，自动修正</td>
-</tr>
-<tr>
-<td align="left"><code>CTRL + ALT + L</code></td>
-<td align="left">格式化代码</td>
-</tr>
-<tr>
-<td align="left"><code>CTRL + ALT + I</code></td>
-<td align="left">自动缩进</td>
-</tr>
-<tr>
-<td align="left"><code>CTRL + E</code></td>
-<td align="left">最近更改的代码</td>
-</tr>
-<tr>
-<td align="left"><code>fori</code></td>
-<td align="left">生成 <code>for (int i = 0; i &lt; ; i++) {}</code></td>
-</tr>
-<tr>
-<td align="left"><code>Alt + ←/→ 键</code></td>
-<td align="left">实现窗口左右更换（多窗口）</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + 鼠标点击</code></td>
-<td align="left">快速找到成员变量的出处</td>
-</tr>
-<tr>
-<td align="left"><code>Shift + F6</code></td>
-<td align="left">重构 &#x2F; 重命名（包、类、方法、变量、甚至注释等）</td>
-</tr>
-<tr>
-<td align="left"><code>CTRL + Q</code></td>
-<td align="left">查看当前方法的声明</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Alt + V</code></td>
-<td align="left">自动创建变量（<code>new 对象();</code> 之后选择按快捷键）</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + O</code></td>
-<td align="left">重写方法</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + I</code></td>
-<td align="left">实现方法</td>
-</tr>
-<tr>
-<td align="left"><code>ALT + /</code></td>
-<td align="left">代码提示</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Shift + R</code></td>
-<td align="left">在当前项目中替换指定内容</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + E</code></td>
-<td align="left">最近编辑的文件列表</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + P</code></td>
-<td align="left">显示方法参数信息</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Shift + Insert</code></td>
-<td align="left">查看历史复制记录（IDEA 可保留 100 条）</td>
-</tr>
-</tbody></table>
-<hr>
-<h3 id="查找相关快捷键"><a href="#查找相关快捷键" class="headerlink" title="查找相关快捷键"></a><strong>查找相关快捷键</strong></h3><table>
-<thead>
-<tr>
-<th align="left">快捷键</th>
-<th align="left">介绍</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>Ctrl + F</code></td>
-<td align="left">在当前文件进行文本查找</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + R</code></td>
-<td align="left">在当前文件进行文本替换</td>
-</tr>
-<tr>
-<td align="left"><code>Shift + Ctrl + F</code></td>
-<td align="left">在项目中进行文本查找</td>
-</tr>
-<tr>
-<td align="left"><code>Shift + Ctrl + R</code></td>
-<td align="left">在项目中进行文本替换</td>
-</tr>
-<tr>
-<td align="left"><code>Shift + Shift</code></td>
-<td align="left">快速搜索</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + N</code></td>
-<td align="left">查找 class</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Shift + N</code></td>
-<td align="left">查找文件</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Shift + Alt + N</code></td>
-<td align="left">查找 symbol（查找某个方法名）</td>
-</tr>
-</tbody></table>
-<hr>
-<h3 id="跳转与切换相关快捷键"><a href="#跳转与切换相关快捷键" class="headerlink" title="跳转与切换相关快捷键"></a><strong>跳转与切换相关快捷键</strong></h3><table>
-<thead>
-<tr>
-<th align="left">快捷键</th>
-<th align="left">介绍</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>Ctrl + E</code></td>
-<td align="left">最近文件</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Tab</code></td>
-<td align="left">切换文件</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Alt + ←/→</code></td>
-<td align="left">跳转历史光标所在处</td>
-</tr>
-<tr>
-<td align="left"><code>Alt + ←/→ 方向键</code></td>
-<td align="left">切换子 tab</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + G</code></td>
-<td align="left">跳转到指定行号（Go to）</td>
-</tr>
-</tbody></table>
-<hr>
-<h3 id="编码相关快捷键"><a href="#编码相关快捷键" class="headerlink" title="编码相关快捷键"></a><strong>编码相关快捷键</strong></h3><table>
-<thead>
-<tr>
-<th align="left">快捷键</th>
-<th align="left">介绍</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>Ctrl + W</code></td>
-<td align="left">快速选中</td>
-</tr>
-<tr>
-<td align="left"><code>(Shift + Ctrl) + Alt + J</code></td>
-<td align="left">快速选中同文本</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + C</code> &#x2F; <code>Ctrl + X</code> &#x2F; <code>Ctrl + D</code></td>
-<td align="left">快速复制或剪切</td>
-</tr>
-<tr>
-<td align="left">多行选中 <code>Tab</code> &#x2F; <code>Shift + Tab</code></td>
-<td align="left">缩进 &#x2F; 反缩进</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Y</code></td>
-<td align="left">删除整行</td>
-</tr>
-<tr>
-<td align="left">滚轮点击变量&#x2F;方法&#x2F;类</td>
-<td align="left">快速进入定义处</td>
-</tr>
-<tr>
-<td align="left"><code>Shift + 点击 Tab</code></td>
-<td align="left">快速关闭 tab</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Z</code> &#x2F; <code>Ctrl + Shift + Z</code></td>
-<td align="left">撤销 &#x2F; 取消撤销</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Shift + Enter</code></td>
-<td align="left">自动收尾，代码自动补全</td>
-</tr>
-<tr>
-<td align="left"><code>Alt + Enter</code></td>
-<td align="left">快速修复（根据上下文提供修复建议）</td>
-</tr>
-<tr>
-<td align="left"><code>Alt + ↑/↓</code></td>
-<td align="left">方法快速跳转</td>
-</tr>
-<tr>
-<td align="left"><code>F2</code></td>
-<td align="left">跳转到下一个高亮错误或警告位置</td>
-</tr>
-<tr>
-<td align="left"><code>Alt + Insert</code></td>
-<td align="left">代码自动生成（set&#x2F;get、构造函数、toString 等）</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Shift + L</code></td>
-<td align="left">格式化代码</td>
-</tr>
-<tr>
-<td align="left"><code>Shift + F6</code></td>
-<td align="left">快速修改方法名、变量名、文件名、类名等</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + F6</code></td>
-<td align="left">快速修改方法签名</td>
-</tr>
-</tbody></table>
-<hr>
-<h3 id="代码阅读相关快捷键"><a href="#代码阅读相关快捷键" class="headerlink" title="代码阅读相关快捷键"></a><strong>代码阅读相关快捷键</strong></h3><table>
-<thead>
-<tr>
-<th align="left">快捷键</th>
-<th align="left">介绍</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>Ctrl + P</code></td>
-<td align="left">方法参数提示显示</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Shift + i</code></td>
-<td align="left">在当前类中弹出一个查看窗口</td>
-</tr>
-<tr>
-<td align="left"><code>Alt + F7</code></td>
-<td align="left">列出变量在哪些地方被使用</td>
-</tr>
-<tr>
-<td align="left">光标在子类接口名，<code>Ctrl + U</code></td>
-<td align="left">跳到父类接口</td>
-</tr>
-<tr>
-<td align="left"><code>Alt + F1 + 1</code>，<code>Esc</code></td>
-<td align="left">（未提供具体描述）</td>
-</tr>
-<tr>
-<td align="left"><code>(Shift) + Ctrl + +/-</code></td>
-<td align="left">代码块折叠 &#x2F; 展开</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + Shift + ←/→</code></td>
-<td align="left">移动窗口分割线</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + (Alt) + B</code></td>
-<td align="left">跳转到方法定义 &#x2F; 实现</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + H</code></td>
-<td align="left">查看类的层级关系</td>
-</tr>
-<tr>
-<td align="left"><code>Ctrl + F12</code></td>
-<td align="left">Show Members（类成员快速显示）</td>
-</tr>
-</tbody></table>
-<hr>
+<blockquote>
+<p>💡 <strong>提示</strong>：以上为 Windows&#x2F;Linux 默认键位。macOS 对应关系一般为：<code>Ctrl</code>→<code>Cmd(⌘)</code>、<code>Alt</code>→<code>Option(⌥)</code>，部分功能键（F5&#x2F;F11 等）可能需配合 <code>Fn</code>。可在「键盘快捷方式编辑器」中搜索命令 ID 自定义绑定。</p>
+</blockquote>
 ]]></content>
       <tags>
-        <tag>keyshort</tag>
+        <tag>vscode</tag>
       </tags>
   </entry>
   <entry>
@@ -904,41 +1491,6 @@
 ]]></content>
       <tags>
         <tag>scoop</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>git配置用户名和密码</title>
-    <url>/2025/05/14/git/GitUser/</url>
-    <content><![CDATA[<h3 id="全局配置"><a href="#全局配置" class="headerlink" title="全局配置"></a>全局配置</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global user.name <span class="string">&quot;Your Name&quot;</span></span><br><span class="line">git config --global user.email <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
-
-<span id="more"></span>
-
-<h3 id="全局配置删除"><a href="#全局配置删除" class="headerlink" title="全局配置删除"></a>全局配置删除</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --global --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
-
-<h3 id="系统全局配置删除"><a href="#系统全局配置删除" class="headerlink" title="系统全局配置删除"></a>系统全局配置删除</h3><p>系统配置会影响系统上所有用户的所有 Git 仓库，操作时需谨慎。删除系统配置的用户和邮箱信息，使用以下命令：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --system --<span class="built_in">unset</span> user.name</span><br><span class="line">git config --system --<span class="built_in">unset</span> user.email</span><br></pre></td></tr></table></figure>
-
-<h3 id="全局配置查看"><a href="#全局配置查看" class="headerlink" title="全局配置查看"></a>全局配置查看</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global --list</span><br></pre></td></tr></table></figure>
-
-<h3 id="系统全局配置查看"><a href="#系统全局配置查看" class="headerlink" title="系统全局配置查看"></a>系统全局配置查看</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --system --list</span><br></pre></td></tr></table></figure>
-]]></content>
-      <tags>
-        <tag>git</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>git配置SSH密钥</title>
-    <url>/2025/01/31/git/GitRSA/</url>
-    <content><![CDATA[<h3 id="生成新的-SSH-密钥"><a href="#生成新的-SSH-密钥" class="headerlink" title="生成新的 SSH 密钥"></a>生成新的 SSH 密钥</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -C <span class="string">&quot;your_email@example.com&quot;</span></span><br></pre></td></tr></table></figure>
-
-<span id="more"></span>
-
-<h3 id="测试-SSH-连接"><a href="#测试-SSH-连接" class="headerlink" title="测试 SSH 连接"></a>测试 SSH 连接</h3><p>将 <code>your_email@example.com</code> 替换为你在 Git 服务提供商（如 GitHub）上注册的邮箱地址。</p>
-<p>执行命令后，会提示你选择密钥的保存位置和设置密码（密码可以为空）。一般情况下，直接按回车键使用默认设置即可。</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh -T git@github.com</span><br></pre></td></tr></table></figure>
-]]></content>
-      <tags>
-        <tag>git</tag>
       </tags>
   </entry>
 </search>
